@@ -6,24 +6,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-J1QFWk8xjQKPucx6rAqYmH0hwrXCDwecov6xRp8o+zs=",
-          "url": "https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-cli-0.20.1-macos-universal.zip"
+          "hash": "sha256-GEGdlsw4TATBk5w14+c/0ZWPGVRAo21nAERpEi/0sgI=",
+          "url": "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-cli-0.21.0-macos-universal.zip"
         },
-        "hash": "sha256-ye8c8CI05qXoVCh6ZP4xStbVMieRXDxmZPpBYeKh/nA=",
-        "url": "https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-macos-universal.dmg"
+        "hash": "sha256-5bZDITk65NLdOiTDIOV7fY1Jd8Cxt+xifuEaQwgBnBw=",
+        "url": "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-sUnbS99h0TX8tAznNhgox1sY1vP3EOFlyhfzCBnSMhI=",
-        "url": "https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-linux-aarch64.tar.gz"
+        "hash": "sha256-ML70FXUAQEg4OqoMQQCarcJBPcNK6BbSiCYtX7OlFfc=",
+        "url": "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-V7bxtBtPPFQqgvEDIC7Rp3lEDl/40lwI72ar2hqMsbk=",
-        "url": "https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-linux-x86_64.tar.gz"
+        "hash": "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q=",
+        "url": "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.20.1",
+    "tag": "v0.21.0",
     "title": "CADCraft",
-    "version": "0.20.1"
+    "version": "0.21.0"
   },
   "craft-anything": {
     "description": "study how software works and craft your own version",
@@ -58,24 +58,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-EoWxSCPNQT7ipma1Afi6UHbOK6BDk4FDvAS/Juxb8Og=",
-          "url": "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-cli-0.19.1-macos-universal.zip"
+          "hash": "sha256-v0u/XkTMb3ZMbvi2warRR55+oQhxF3sK7nUq7uxWfcA=",
+          "url": "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-cli-0.20.0-macos-universal.zip"
         },
-        "hash": "sha256-pSM/KLAxt07cSgffKgBo1DuCzK39rIZfFFdl0oss50Y=",
-        "url": "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-macos-universal.dmg"
+        "hash": "sha256-6CDujw1M+TjeHnWWB6ReY2ERHJOOyhSRx5bVgl1urYY=",
+        "url": "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-IOuNgoR+GonPwm61uATIQG5m4MZOK/xgEjb0rQRvayE=",
-        "url": "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-linux-aarch64.tar.gz"
+        "hash": "sha256-8KZslkkEhNmc3NHCB57jeFUeRRcfEuHlS+s7g4e4/qQ=",
+        "url": "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-7HWqrvEKbcSBP36/D3/Y+YBSDFs9BRuj12IEyeXXb+o=",
-        "url": "https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-linux-x86_64.tar.gz"
+        "hash": "sha256-O6J2y5lLWYqiDfw9MqqjmgJd7qxZrquixVwSCwfZIMg=",
+        "url": "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.19.1",
+    "tag": "v0.20.0",
     "title": "DeckCraft",
-    "version": "0.19.1"
+    "version": "0.20.0"
   },
   "designcraft": {
     "description": "InDesign-style page layout and publishing",
@@ -84,24 +84,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-gUikLik7qagzUVaK2ThBC4hoSVlSZ5ZI9wGK1c0kXPM=",
-          "url": "https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-cli-0.21.1-macos-universal.zip"
+          "hash": "sha256-+WAVG/q6yHtqpBOn6+knIhJ9s8nOLQKytjU2J+8OVoA=",
+          "url": "https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-cli-0.22.0-macos-universal.zip"
         },
-        "hash": "sha256-mWTRNVbH4PA6v29Ksgveip1snbdE1NPMbGd1OGIGTwA=",
-        "url": "https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-macos-universal.dmg"
+        "hash": "sha256-Rq2cmCbsWRXUaC0ita3W2rluNLSxrne9rsIoRBLdNEM=",
+        "url": "https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-CszzA9olsOGtKwCk2BLekgekX+wjbBlCHZpATJ0pHdY=",
-        "url": "https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-linux-aarch64.tar.gz"
+        "hash": "sha256-pWDUGX4VPbzMwu1prESNt/VKL2Faox7wrkpbLOmwOgQ=",
+        "url": "https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-IR50ufXO5b/DzbRpg9C9sf29CRZL/YB/T/cHBpNdQK4=",
-        "url": "https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-linux-x86_64.tar.gz"
+        "hash": "sha256-zvOVbLvU3xCHvIRSAOWeXEeGZqQLGCnUuWWS4Af9m6Y=",
+        "url": "https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.21.1",
+    "tag": "v0.22.0",
     "title": "DesignCraft",
-    "version": "0.21.1"
+    "version": "0.22.0"
   },
   "effectcraft": {
     "description": "After Effects-style motion graphics and VFX",
@@ -162,24 +162,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-FlHZ3vtU+FPL1pAWQou59yp78m1W5HVbjip5U1/QrII=",
-          "url": "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-cli-0.20.1-macos-universal.zip"
+          "hash": "sha256-7auynC4v8xDjT95lByg9L1a9p4QjGsSHcZwvdVv+AIU=",
+          "url": "https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-cli-0.21.0-macos-universal.zip"
         },
-        "hash": "sha256-VyLw8hypZYPuJ9/Yi64j4KSmq4eGKmwACCyIxcdZ514=",
-        "url": "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-macos-universal.dmg"
+        "hash": "sha256-ndKV1Hlv2mG98e5ESG7oq5N/eNlyCHkC4GIRAJ595I4=",
+        "url": "https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-zc49gyYgx89xUOZgn9mK2XAufUxX+CeqtWLofYFuoT8=",
-        "url": "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-linux-aarch64.tar.gz"
+        "hash": "sha256-TsrJXPaRYrzx1uG0dC/5cXVCVaK06td1TqwiKN8g2n4=",
+        "url": "https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-Pk/qPLjUc+aPGJoKh5K6RhYPq1B62rOriSAHP9QfJPo=",
-        "url": "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-linux-x86_64.tar.gz"
+        "hash": "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050=",
+        "url": "https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.20.1",
+    "tag": "v0.21.0",
     "title": "FilmCraft",
-    "version": "0.20.1"
+    "version": "0.21.0"
   },
   "gridcraft": {
     "description": "Excel-style spreadsheet",
@@ -188,24 +188,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-fCiV660LvZK2XGIrp+Iq2lbgSYBl39vUMxEboeIl64o=",
-          "url": "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-cli-0.19.1-macos-universal.zip"
+          "hash": "sha256-vDW9x2fuTgWGiNTJa3CUYWO/su1a6gCa9tlSHSsU+c0=",
+          "url": "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-cli-0.20.0-macos-universal.zip"
         },
-        "hash": "sha256-1QFl54uONau+aKp8bzbCkAI97GUNiqeXrCNHqTD2wZc=",
-        "url": "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-macos-universal.dmg"
+        "hash": "sha256-IZu3fKjc0aMtBdskHD/+9dz6JjdAxT291EojXkxZoJg=",
+        "url": "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-wFNzo2bm3e0yATgMuCs6ChN1aaGxItN8Gw7PAcvUa3U=",
-        "url": "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-linux-aarch64.tar.gz"
+        "hash": "sha256-NK/ajRFSIYXRPFTiyp1tfSjVS+XB4YlKuQ/ZKMNrz1M=",
+        "url": "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-jZe7otW7AP1p7VUGSFLB/ZFN5A1ezVXKAcjfgbgolG0=",
-        "url": "https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-linux-x86_64.tar.gz"
+        "hash": "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU=",
+        "url": "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.19.1",
+    "tag": "v0.20.0",
     "title": "GridCraft",
-    "version": "0.19.1"
+    "version": "0.20.0"
   },
   "lightcraft": {
     "description": "Lightroom-style photo library and raw processor",
@@ -214,24 +214,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-WAhrnSJNArXsntCOdtoEuh3F1R08KFzepBc1j6fqBuI=",
-          "url": "https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-cli-0.21.1-macos-universal.zip"
+          "hash": "sha256-6+j3+PjlUtlctGpcaYxIQeYChDCIK1ww8u/tAepNb7A=",
+          "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-cli-0.22.0-macos-universal.zip"
         },
-        "hash": "sha256-tw9GysATkBVMmt+gaCLmaRuV/CcMUHsO0iCgDcWIux4=",
-        "url": "https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-macos-universal.dmg"
+        "hash": "sha256-KWWDqXcdXBRSXTKkP3AnVpkwOmkQd09J8U5NyvMajCQ=",
+        "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-roxVfvcCjL+u/hBcJ8MM75SQ0lwZmAPD8cvgcrw517Y=",
-        "url": "https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-linux-aarch64.tar.gz"
+        "hash": "sha256-Qahx8E8nTrBsIV+RrwHvyTtiRrA89432vVYX1zUlA2g=",
+        "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-sSPeFpFYCaeeZLpO467p4c3tbvI7c3wG+Bzcfi8obWI=",
-        "url": "https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-linux-x86_64.tar.gz"
+        "hash": "sha256-EDsxeAR752jSn4hhYwhgSjR0wwVXW9QvkiEDk58VJGw=",
+        "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.21.1",
+    "tag": "v0.22.0",
     "title": "LightCraft",
-    "version": "0.21.1"
+    "version": "0.22.0"
   },
   "pdfcraft": {
     "description": "Acrobat-style PDF reader, organizer and editor",
