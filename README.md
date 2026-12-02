@@ -4,10 +4,14 @@ Install the [ArtCraft](https://getartcraft.com/apps) Crafting Apps with Nix.
 
 [storytold](https://github.com/storytold) makes fourteen native creative apps,
 written in pure Rust. Each is an open-source, clean-room take on a familiar
-professional tool. This flake packages all fourteen for Linux and for macOS on
-Apple silicon. It gives you packages to run directly, a **NixOS module**, a
-**nix-darwin module** and a **Home Manager module**, and you choose which apps
-to install.
+professional tool. This flake packages all fourteen, plus SolodCraft (below)
+for Linux and for macOS on Apple silicon. It gives you packages to run directly,
+a **NixOS module**, a **nix-darwin module** and a **Home Manager module**,
+and you choose which apps to install.
+
+[Tangency Labs](https://github.com/tangency-labs/solidcraft) makes SolidCraft,
+a parametric 3D CAD app that follows storytold's design language. The flake
+packages it the same way.
 
 | App           | Familiar as   | What it does                       |
 | ------------- | ------------- | ---------------------------------- |
@@ -21,17 +25,19 @@ to install.
 | `figcraft`    | Figma         | Interface design and prototyping   |
 | `gridcraft`   | Excel         | Spreadsheets                       |
 | `soundcraft`  | Pro Tools     | Audio recording and editing        |
-| `cadcraft`    | AutoCAD       | CAD and drafting                   |
+| `cadcraft`    | AutoCAD       | 2D CAD and drafting                |
+| `solidcraft`   | Solidworks   | Parametric 3D CAD                  |
 | `wordcraft`   | Word          | Word processing                    |
 | `deckcraft`   | PowerPoint    | Presentations and slide shows      |
 | `craft-anything` | — | Study how software works and craft your own |
+
 
 Every app installs two commands: the GUI (`photocraft`) and a command-line
 companion for scripting (`photocraft-cli`). On Linux it also installs a
 desktop launcher entry and icons; on macOS it installs the app bundle
 (`PhotoCraft.app`).
 
-> **Early software.** The apps are pre-1.0 and storytold releases them daily.
+> **Early software.** The apps are pre-1.0 and upstream releases them daily.
 > Expect rough edges. Your `flake.lock` keeps you on a version you know works
 > until you choose to update.
 
@@ -54,7 +60,7 @@ desktop launcher entry and icons; on macOS it installs the app bundle
 ## Requirements
 
 - Linux on **x86_64** or **aarch64**, or macOS 11 or later on **Apple
-  silicon** (aarch64-darwin). Intel Macs are not supported: storytold's DMGs
+  silicon** (aarch64-darwin). Intel Macs are not supported: upstream DMGs
   are universal, but nixpkgs no longer supports x86_64-darwin.
 - Nix with flakes enabled. If `nix flake --help` fails, add
   `experimental-features = nix-command flakes` to `~/.config/nix/nix.conf`,
@@ -77,7 +83,7 @@ nix shell github:olafkfreund/nix-craftapps#deckcraft
 deckcraft-cli --version
 ```
 
-To have all fourteen in a temporary shell:
+To have all fifteen in a temporary shell:
 
 ```sh
 nix shell github:olafkfreund/nix-craftapps
@@ -177,7 +183,7 @@ Rebuild with `sudo darwin-rebuild switch --flake .#my-mac`. nix-darwin puts
 the apps in `/Applications/Nix Apps`, and `photocraft` and `photocraft-cli` on
 your `PATH`.
 
-The apps are storytold's signed and notarized builds, copied unchanged, so
+The apps are upstream's signed and notarized builds, copied unchanged, so
 Gatekeeper opens them without a warning. macOS has no `/usr/share/fonts`
 problem and needs no GPU setup, so the nix-darwin module has no `linkFonts`.
 
@@ -414,6 +420,9 @@ drive a running GUI instead, or to add file-root flags, set the arguments:
 programs.craftapps.apps.photocraft.mcp.args = [ "mcp" "--bridge" "127.0.0.1:<port>" ];
 ```
 
+SolidCraft drives a running app with `--connect HOST:PORT` instead of
+`--bridge`, and takes file roots as repeated `--allow-path DIR` arguments.
+
 The entries use store paths. Home Manager refreshes them on every switch;
 anything you copied from `/etc/craftapps/mcp.json` by hand goes stale after a
 rebuild that updates the apps.
@@ -468,10 +477,10 @@ nix flake update nix-craftapps
 Then rebuild (`nixos-rebuild switch`, `darwin-rebuild switch` or
 `home-manager switch`).
 
-This repository checks storytold's releases every day. When a release is
-out, a pull request adds it to `apps.json`, and CI builds and tests every app
-on x86_64 and aarch64 Linux and on Apple silicon macOS before the change is
-merged.
+This repository checks storytold's and Tangency Labs' releases every day. When
+a release is out, a pull request adds it to `apps.json`, and CI builds and 
+tests every app on x86_64 and aarch64 Linux and on Apple silicon macOS before
+the change is merged.
 
 To go back, run `git checkout flake.lock` before rebuilding. On NixOS you can
 also boot the previous generation; with nix-darwin, run
@@ -526,10 +535,10 @@ described in [Updating](#updating), or pin one app to an older build with
   hash for each architecture. Nix refuses any download whose hash doesn't
   match.
 - **`package.nix`** is one generic builder for every app.
-  - On macOS it unpacks storytold's universal DMG and CLI zip, puts the app
+  - On macOS it unpacks upstreams's universal DMG and CLI zip, puts the app
     bundle in `Applications/` and both commands in `bin/`, and changes
     nothing inside them, so upstream's code signature stays valid.
-  - On Linux it unpacks storytold's official release tarball.
+  - On Linux it unpacks upstream's official release tarball.
   - It uses `autoPatchelfHook` to point the binaries at Nix's glibc and ALSA.
   - It puts the libraries the apps load at startup on their library path:
     OpenGL, Vulkan, Wayland, X11, xkbcommon and D-Bus.
@@ -543,7 +552,7 @@ described in [Updating](#updating), or pin one app to an older build with
 
 These are upstream's prebuilt binaries, not source builds: the
 `sourceProvenance` in each package's `meta` says `binaryNativeCode`. Building
-from source would mean compiling fourteen large Rust workspaces on every daily
+from source would mean compiling fifteen large Rust workspaces on every daily
 release.
 
 To work on this repository, start with [AGENTS.md](AGENTS.md). GPU details
@@ -552,5 +561,5 @@ are in [docs/GPU.md](docs/GPU.md).
 ## License
 
 The packaging in this repository is MIT. The apps are dual-licensed MIT or
-Apache-2.0 by storytold, and their bundled fonts are under the SIL Open Font
-License (see each package's `share/doc/<app>/`).
+Apache-2.0 by storytold and Tangency Labs, and their bundled fonts are under
+the SIL Open Font License (see each package's `share/doc/<app>/`).

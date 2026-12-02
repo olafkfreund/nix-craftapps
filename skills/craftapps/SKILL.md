@@ -5,7 +5,7 @@ description: "Create or edit files with the installed Craft apps instead of writ
 
 # Craft apps
 
-Fourteen desktop apps, each with a GUI (`<app>`) and a CLI (`<app>-cli`).
+Fifteen desktop apps, each with a GUI (`<app>`) and a CLI (`<app>-cli`).
 Every app does its work through engine commands, so an agent never needs
 the GUI to get a result.
 
@@ -29,8 +29,8 @@ isn't installed and fall back.
 | a logo, icon, illustration | vectorcraft | .svg, .pdf, .ai, .eps, .dxf, .psd, images | .svg, .pdf, .ai, .eps, .dxf, .png/.jpg |
 | app or web UI, a prototype | figcraft | .fig (best effort), .svg, images | .png, .jpg, .svg, .webp, .pdf |
 | print layout, a brochure, an ebook | designcraft | .idml, .indd (converted), images, PDF pages | .pdf (PDF/X-4, PDF/A), .epub, .idml, .html, .png/.jpg |
-| a CAD drawing, floor plan | cadcraft | .dxf, .dwg | .dxf, .dwg, .svg, .png, .pdf |
-| a video edit, captions | filmcraft | .mp4, .mov, audio, images, AAF | H.264/HEVC/ProRes renders, image sequences, EDL, FCPXML, OTIO, AAF |
+| a 2D CAD drawing, floor plan | cadcraft | .dxf, .dwg | .dxf, .dwg, .svg, .png, .pdf |
+| a 3D part or assembly, a model to 3D print | solidcraft | .sc, .json, STEP, IGES, .stl/.3mf/.obj, .glb/.gltf, .usd, .FCStd, .3dm, .dxf/.svg (into a sketch) | .sc, STEP AP242, IGES, .stl/.3mf/.obj, .glb, .usd, .3dm, URDF, .dxf (sketches, flat patterns) || a video edit, captions | filmcraft | .mp4, .mov, audio, images, AAF | H.264/HEVC/ProRes renders, image sequences, EDL, FCPXML, OTIO, AAF |
 | motion graphics, Lottie | effectcraft | Lottie, footage | Lottie, H.264/HEVC/ProRes/WebM/GIF renders |
 | record, mix, master audio | soundcraft | .wav, .aiff, .flac, .mp3, .ogg, .m4a, MIDI | .wav, .aiff, .flac, stems, MIDI |
 | how an existing app works, rebuild it | craft-anything | a target program, folder or URL (absolute path) | evidence, reports, project folder (*.cany) |
@@ -48,7 +48,10 @@ isn't installed and fall back.
 - **Graphics:** logos, icons, SVG/AI/EPS → vectorcraft. UI screens and
   prototypes → figcraft. Multi-page print or ebooks → designcraft.
 - **DXF:** engineering drawings and anything DWG → cadcraft. DXF as artwork
-  → vectorcraft, which cannot do DWG.
+  → vectorcraft, which cannot do DWG. DXF as a profile for a 3D part, or a
+  sheet-metal flat pattern → solidcraft.
+- **CAD:** 2D drafting, floor plans, DWG → cadcraft. 3D solids, STEP/IGES,
+  meshes for printing → solidcraft.
 - **Video and audio:** timeline editing → filmcraft. Motion graphics or
   Lottie → effectcraft. Multitrack or MIDI audio → soundcraft. Audio inside
   a video edit → filmcraft.
@@ -91,6 +94,7 @@ server at it. The flag for the server differs by app:
 | wordcraft | `--connect HOST:PORT` |
 | craft-anything | no bridge flag; `--inbox DIR` passes questions and approvals to the open app |
 | pdfcraft | no bridge in `mcp`; see below |
+| solidcraft | `--connect HOST:PORT`; with no flag it reads the port the app wrote (app default 127.0.0.1:27878) |
 
 If a flag is rejected, run `<app>-cli help` and use what it prints.
 
@@ -104,6 +108,9 @@ If a flag is rejected, run `<app>-cli help` and use what it prints.
   session. Pass `--headless` to force the standalone engine.
 - **effectcraft**, **filmcraft** and **photocraft** add
   `ui_*` tools (click, key, screenshot) in bridge mode.
+- **solidcraft** bridges by itself when the app's Preferences → Assistant →
+  "Let AI agents connect" is on, and otherwise runs headless. Pass
+  `--headless` to force the standalone engine.
 
 ## File access roots
 
@@ -116,6 +123,10 @@ to, or must sit inside, these roots. If a read or save is refused, check
 the roots before anything else.
 The packaged PhotoCraft server is rooted at `/`, so give it absolute
 paths; a relative path resolves against `/`.
+solidcraft uses `--allow-path DIR` (repeatable) instead. Without it, the
+server reaches only the open design's folder (inside home, not hidden),
+folders the agent opened or saved designs in, and its own scratch folder.
+`--allow-any-path` removes the limit.
 
 ## Compact tool lists
 
@@ -127,6 +138,9 @@ starts both with `--compact`.
 - lightcraft lists a small set of helper tools. For any other command, find
   its id with `command_list` (or `list_commands`) and run it with
   `run_command` (`command`, `params`). It has no `tool_search`.
+- solidcraft lists eight core tools by default. Find a command with
+  `find_commands` and run it with `call_command`; `--all-tools` lists the
+  rest. Its `--compact` shortens results (sketch summaries), not the list.
 
 For the full list, run the server without `--compact`.
 

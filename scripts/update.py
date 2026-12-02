@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh apps.json from the latest storytold releases.
+"""Refresh apps.json from the latest upstream releases (storytold, tangency-labs).
 
 python3 scripts/update.py [app ...]   update (all apps if none given)
 python3 scripts/update.py --check     exit 1 if any app is behind, no writes
@@ -27,11 +27,17 @@ APPS = {
     "lightcraft": ("LightCraft", "Lightroom-style photo library and raw processor"),
     "pdfcraft": ("PdfCraft", "Acrobat-style PDF reader, organizer and editor"),
     "photocraft": ("PhotoCraft", "Photoshop-style image editor"),
+    "solidcraft": ("SolidCraft", "Solidworks style 3D CAD design", "tangency-labs/solidcraft","io.tangencylabs.solidcraft"),
     "soundcraft": ("SoundCraft", "Pro Tools-style audio workstation"),
     "vectorcraft": ("VectorCraft", "Illustrator-style vector illustration"),
     "wordcraft": ("WordCraft", "Word-style word processor"),
 }
 
+def meta(app):
+    title, description, *rest = APPS[app]
+    repo = rest[0] if rest else f"storytold/{app}"
+    desktop_id = rest[1] if len(rest) > 1 else f"ai.storyteller.{app}"
+    return title, description, repo, desktop_id
 
 def version_key(v):
     return tuple(int(x) for x in v.split("."))
@@ -84,7 +90,8 @@ def prefetch(url):
 def entry_for(app, release, old):
     version = release["tag_name"].removeprefix("v")
     assets = {a["name"]: a["browser_download_url"] for a in release["assets"]}
-    title, description = APPS[app]
+    title, description, repo, desktop_id = meta(app)
+
     # Same URL, same file: a release that only gains a system re-downloads nothing.
     known = {
         s["url"]: s["hash"]
@@ -105,10 +112,10 @@ def entry_for(app, release, old):
     return {
         "title": old.get("title", title),
         "description": old.get("description", description),
-        "repo": f"storytold/{app}",
+        "repo": repo,
         "version": version,
         "tag": release["tag_name"],
-        "desktopId": old.get("desktopId", f"ai.storyteller.{app}"),
+        "desktopId": old.get("desktopId", desktop_id),
         "sources": sources,
     }
 
@@ -129,6 +136,8 @@ def self_test():
     prefetch = lambda url: prefetched.append(url) or "sha256-" + url
     asset = lambda n: {"name": n, "browser_download_url": n}
     rel = {"tag_name": "v1.0.0", "assets": [asset("x-1.0.0-linux-x86_64.tar.gz")]}
+    assert meta("photocraft")[2:] == ("storytold/photocraft", "ai.storyteller.photocraft")
+    assert meta("solidcraft")[2:] == ("tangency-labs/solidcraft", "io.tangencylabs.solidcraft")
     APPS["x"] = ("X", "x")
     try:
         entry_for("x", rel, {"sources": {"x86_64-linux": {}, "aarch64-linux": {}}})
@@ -161,7 +170,7 @@ def main(args):
     for app in names:
         old = registry.get(app, {})
         try:
-            release = latest_release(f"storytold/{app}")
+            release = latest_release(meta(app)[2])
             gained = gained_systems(old, release, app)
             if gained is None:
                 continue
