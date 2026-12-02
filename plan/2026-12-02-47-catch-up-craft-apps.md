@@ -262,4 +262,13 @@ Approved decisions, carried over from the spec so this plan stands alone:
 
 ## Deviations
 
-None yet.
+- Step 3: the agy scout (explorer, gemini-4-hydrogen-low) and the agy
+  implement run (gemini-4-hydrogen-medium, standard) both ended
+  `failed: denied_actions`. The implement run had already edited only the
+  seven allowed files. A failed verdict is not retryable, so the manager
+  finished the step: trimmed the skill description from 1,029 to 1,019
+  characters and filled the new rows' Opens / Saves columns from each
+  app's MIME package and `anicraft-cli formats` instead of "—".
+- Steps 3 and 4 ran in linked worktrees on `fix/47-docs` and `fix/47-ci`
+  so agy and Codex could work in parallel; their changes were applied to
+  `fix/47-catch-up-craft-apps` and the sub-branches deleted.

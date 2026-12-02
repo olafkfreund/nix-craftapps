@@ -7,6 +7,9 @@ When asked to create, convert or edit a file, use the installed Craft app's MCP 
 - raw photos/photo library → lightcraft; logo/icon/SVG/.ai/.eps → vectorcraft; UI/prototype/.fig → figcraft
 - print layout/brochure/.idml/EPUB → designcraft; CAD/.dwg/.dxf → cadcraft
 - video edit → filmcraft; motion graphics/Lottie → effectcraft; audio mix → soundcraft
+- 2D animation → anicraft
+- procedural PBR materials → materialcraft
+- paint textures on a 3D model → texturecraft
 - how an app works / rebuild an app → craft-anything
 
 For formats, tie-breakers and driving an open app, load the craftapps skill.

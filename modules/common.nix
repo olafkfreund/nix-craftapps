@@ -12,6 +12,13 @@ let
   available = craftapps pkgs;
   names = builtins.attrNames (lib.importJSON ../apps.json);
   enabled = builtins.filter (name: cfg.apps.${name}.enable) names;
+  # photocraft, figcraft and anicraft deny all file access without roots; / matches the other servers, which are unrestricted.
+  roots = [
+    "--automation-read-root"
+    "/"
+    "--automation-write-root"
+    "/"
+  ];
   # vectorcraft's default mode drives a running app on 127.0.0.1:7979; --headless runs standalone.
   mcpArgs = {
     vectorcraft = [ "--headless" ];
@@ -19,13 +26,9 @@ let
     pdfcraft = [ "--compact" ];
     # lightcraft lists 388 tools (~205 KB); --compact lists 17 helpers, the rest via run_command.
     lightcraft = [ "--compact" ];
-    # photocraft denies all file access without roots; / matches the other servers, which are unrestricted.
-    photocraft = [
-      "--automation-read-root"
-      "/"
-      "--automation-write-root"
-      "/"
-    ];
+    photocraft = roots;
+    figcraft = roots;
+    anicraft = roots;
   };
 in
 {
