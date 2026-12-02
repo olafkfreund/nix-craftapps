@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 issue: 47
 intent: intent/2026-12-02-47-catch-up-craft-apps.md
 ---
