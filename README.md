@@ -2,9 +2,9 @@
 
 Install the [ArtCraft](https://getartcraft.com/apps) Crafting Apps with Nix.
 
-[storytold](https://github.com/storytold) makes fourteen native creative apps,
+[storytold](https://github.com/storytold) makes seventeen native creative apps,
 written in pure Rust. Each is an open-source, clean-room take on a familiar
-professional tool. This flake packages all fourteen for Linux and for macOS on
+professional tool. This flake packages all seventeen for Linux and for macOS on
 Apple silicon. It gives you packages to run directly, a **NixOS module**, a
 **nix-darwin module** and a **Home Manager module**, and you choose which apps
 to install.
@@ -24,6 +24,9 @@ to install.
 | `cadcraft`    | AutoCAD       | CAD and drafting                   |
 | `wordcraft`   | Word          | Word processing                    |
 | `deckcraft`   | PowerPoint    | Presentations and slide shows      |
+| `anicraft`    | Animate       | 2D animation                       |
+| `materialcraft` | Substance Designer | Node-based materials          |
+| `texturecraft` | Substance Painter | 3D texture painting             |
 | `craft-anything` | — | Study how software works and craft your own |
 
 Every app installs two commands: the GUI (`photocraft`) and a command-line
@@ -77,7 +80,7 @@ nix shell github:olafkfreund/nix-craftapps#deckcraft
 deckcraft-cli --version
 ```
 
-To have all fourteen in a temporary shell:
+To have all seventeen in a temporary shell:
 
 ```sh
 nix shell github:olafkfreund/nix-craftapps
@@ -341,7 +344,7 @@ All options live under `programs.craftapps`.
 | `apps.<name>.package`  | package         | this flake's | Use a different build, for example one wrapped with nixGL.                       |
 | `linkFonts`            | bool            | `true`       | **NixOS only.** Provide `/usr/share/fonts` (see [Fonts](#fonts)).                |
 | `mcp.enable`           | bool            | `false`      | Define an MCP server for every enabled app (see [MCP servers](#mcp-servers)).    |
-| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft: file roots `/`. |
+| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft, FigCraft and AniCraft: file roots `/`. |
 | `mcp.servers`          | attrs           | read-only    | The resulting servers: one `{ command, args }` per enabled app.                  |
 | `skill.enable`         | bool            | `false`      | Install the agent skill (see [Agent skill](#agent-skill)).                       |
 
@@ -543,7 +546,7 @@ described in [Updating](#updating), or pin one app to an older build with
 
 These are upstream's prebuilt binaries, not source builds: the
 `sourceProvenance` in each package's `meta` says `binaryNativeCode`. Building
-from source would mean compiling fourteen large Rust workspaces on every daily
+from source would mean compiling seventeen large Rust workspaces on every daily
 release.
 
 To work on this repository, start with [AGENTS.md](AGENTS.md). GPU details

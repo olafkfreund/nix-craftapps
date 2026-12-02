@@ -1,11 +1,11 @@
 ---
 name: craftapps
-description: "Create or edit files with the installed Craft apps instead of writing them by hand: slides, PowerPoint or .pptx → DeckCraft; Word document, letter, report, .docx/.odt/.rtf → WordCraft; spreadsheet, Excel, .xlsx/.xls/.ods/.csv → GridCraft; fill, sign, merge, OCR or redact a PDF, PDF to Word → PdfCraft; retouch an image, remove a background, Photoshop or .psd → PhotoCraft; raw photos, batch photo edits, Lightroom → LightCraft; logo, icon, illustration, SVG, Illustrator, .ai/.eps → VectorCraft; app or web UI, wireframe, prototype, Figma or .fig → FigCraft; brochure, magazine, InDesign, .idml, EPUB → DesignCraft; CAD, floor plan, AutoCAD, .dwg/.dxf → CADCraft; cut or edit a video, captions, Premiere → FilmCraft; motion graphics, animated titles, After Effects, Lottie → EffectCraft; record, mix or master audio, Pro Tools → SoundCraft; understand how an app or program works, or rebuild your own version of it → Craft Anything. Also for driving an open Craft app or any Craft CLI or MCP server."
+description: "Create or edit files with the Craft apps, not by hand: slides, PowerPoint or .pptx → DeckCraft; Word document, letter, report, .docx/.odt/.rtf → WordCraft; spreadsheet, Excel, .xlsx/.xls/.ods/.csv → GridCraft; fill, sign, merge, OCR or redact a PDF, PDF to Word → PdfCraft; retouch an image, remove a background, Photoshop or .psd → PhotoCraft; raw photos, batch photo edits, Lightroom → LightCraft; logo, icon, illustration, SVG, Illustrator, .ai/.eps → VectorCraft; app or web UI, wireframe, prototype, Figma or .fig → FigCraft; brochure, magazine, InDesign, .idml, EPUB → DesignCraft; CAD, floor plan, AutoCAD, .dwg/.dxf → CADCraft; cut or edit a video, captions, Premiere → FilmCraft; motion graphics, animated titles, After Effects, Lottie → EffectCraft; record, mix or master audio, Pro Tools → SoundCraft; 2D animation → AniCraft; PBR materials → MaterialCraft; 3D texture painting → TextureCraft; understand how an app works or rebuild it → Craft Anything. Also for driving an open Craft app, CLI or MCP server."
 ---
 
 # Craft apps
 
-Fourteen desktop apps, each with a GUI (`<app>`) and a CLI (`<app>-cli`).
+Seventeen desktop apps, each with a GUI (`<app>`) and a CLI (`<app>-cli`).
 Every app does its work through engine commands, so an agent never needs
 the GUI to get a result.
 
@@ -33,6 +33,9 @@ isn't installed and fall back.
 | a video edit, captions | filmcraft | .mp4, .mov, audio, images, AAF | H.264/HEVC/ProRes renders, image sequences, EDL, FCPXML, OTIO, AAF |
 | motion graphics, Lottie | effectcraft | Lottie, footage | Lottie, H.264/HEVC/ProRes/WebM/GIF renders |
 | record, mix, master audio | soundcraft | .wav, .aiff, .flac, .mp3, .ogg, .m4a, MIDI | .wav, .aiff, .flac, stems, MIDI |
+| 2D animation, frame-by-frame, tweening | anicraft | .anicraft, Flash .fla/.xfl | .anicraft, .png/.svg (frames, sequences, sprite sheet), .gif, APNG, .webp, .mp4/.webm, Lottie, HTML |
+| procedural PBR material, node graph, Substance Designer | materialcraft | .sbs, .mcraft | .sbs, texture maps, .png renders |
+| paint textures on a 3D model, Substance Painter | texturecraft | .tcraft, .glb/.gltf, .fbx, .obj, .usd/.usdz, .abc, .dae, .ply, .stl | .tcraft, texture maps, .png renders |
 | how an existing app works, rebuild it | craft-anything | a target program, folder or URL (absolute path) | evidence, reports, project folder (*.cany) |
 
 ### When two apps fit
@@ -77,16 +80,19 @@ server at it. The flag for the server differs by app:
 
 | App | Server flag |
 | --- | --- |
+| anicraft | `--bridge PORT` (keeps both `--automation-*-root` flags, required) |
 | cadcraft | `--connect HOST:PORT` (also `--lazy`, `--launch`) |
 | deckcraft | `--connect PORT` |
 | designcraft | `--connect PORT` |
 | effectcraft | `--bridge PORT` |
-| figcraft | `--attach PORT` |
+| figcraft | `--attach PORT` (an attached app enforces its own roots) |
 | filmcraft | `--bridge 127.0.0.1:PORT` |
 | gridcraft | `--connect PORT` |
 | lightcraft | `--connect [ADDR]` (default 127.0.0.1:7980) |
+| materialcraft | no bridge flag in `mcp` |
 | photocraft | `--bridge 127.0.0.1:PORT` (and `--control-token`) |
 | soundcraft | `--connect PORT` |
+| texturecraft | `--bridge PORT` |
 | vectorcraft | `--connect ADDR`, default 127.0.0.1:7979 |
 | wordcraft | `--connect HOST:PORT` |
 | craft-anything | no bridge flag; `--inbox DIR` passes questions and approvals to the open app |
@@ -110,12 +116,13 @@ If a flag is rejected, run `<app>-cli help` and use what it prints.
 Most servers (check `<app>-cli help`) can confine file access with `--automation-read-root DIR` and
 `--automation-write-root DIR` (repeatable on some apps). A root you leave
 out grants no access of that kind. The roots apply to the in-process
-engine only; a bridged app enforces its own, set when it was started.
+engine only; a bridged app enforces its own, set when it was started (AniCraft
+still needs both flags with `--bridge`).
 pdfcraft also takes `--root DIR`. Paths you pass to tools are then relative
 to, or must sit inside, these roots. If a read or save is refused, check
 the roots before anything else.
-The packaged PhotoCraft server is rooted at `/`, so give it absolute
-paths; a relative path resolves against `/`.
+The packaged PhotoCraft, FigCraft and AniCraft servers are rooted at `/`, so
+give them absolute paths; a relative path resolves against `/`.
 
 ## Compact tool lists
 

@@ -16,6 +16,7 @@ from pathlib import Path
 REGISTRY = Path(__file__).resolve().parent.parent / "apps.json"
 SYSTEMS = ("x86_64-linux", "aarch64-linux", "aarch64-darwin")
 APPS = {
+    "anicraft": ("AniCraft", "Animate-style 2D animation editor"),
     "cadcraft": ("CADCraft", "AutoCAD-style CAD and drafting"),
     "craft-anything": ("Craft Anything", "study how software works and craft your own version"),
     "deckcraft": ("DeckCraft", "PowerPoint-style presentations and slide shows"),
@@ -25,9 +26,11 @@ APPS = {
     "filmcraft": ("FilmCraft", "Premiere-style video editor"),
     "gridcraft": ("GridCraft", "Excel-style spreadsheet"),
     "lightcraft": ("LightCraft", "Lightroom-style photo library and raw processor"),
+    "materialcraft": ("MaterialCraft", "Substance Designer-style node-based material designer"),
     "pdfcraft": ("PdfCraft", "Acrobat-style PDF reader, organizer and editor"),
     "photocraft": ("PhotoCraft", "Photoshop-style image editor"),
     "soundcraft": ("SoundCraft", "Pro Tools-style audio workstation"),
+    "texturecraft": ("TextureCraft", "Substance Painter-style 3D texture painting"),
     "vectorcraft": ("VectorCraft", "Illustrator-style vector illustration"),
     "wordcraft": ("WordCraft", "Word-style word processor"),
 }

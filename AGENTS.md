@@ -5,12 +5,12 @@ For using the flake, read [README.md](README.md).
 
 ## What this repository is
 
-A Nix flake that packages the fourteen storytold "Craft" apps from their
+A Nix flake that packages the seventeen storytold "Craft" apps from their
 **prebuilt** releases: the Linux tarballs, and on macOS the universal DMG plus
 the separate CLI zip. It does not build from source. The outputs are:
 
 - one package per app, for x86_64-linux, aarch64-linux and aarch64-darwin;
-- `default`, which is all fourteen apps;
+- `default`, which is all seventeen apps;
 - an overlay;
 - a NixOS module, a nix-darwin module and a Home Manager module, all under
   `programs.craftapps`;
@@ -39,7 +39,7 @@ scripts/update.py         refreshes apps.json from GitHub releases (stdlib only)
 ## Commands
 
 ```sh
-nix flake check -L                  # builds all 14, runs the cli, mcp, skill, (darwin-)module + hm-module checks
+nix flake check -L                  # builds all 17, runs the cli, mcp, skill, (darwin-)module + hm-module checks
 nix build .#photocraft              # one app
 nix fmt                             # nixfmt
 python3 scripts/update.py --self-test   # offline tests of the updater
@@ -83,7 +83,7 @@ you changed a workflow, run `actionlint` too.
 
 ## Adding a new Craft app
 
-When storytold publishes a 15th app:
+When storytold publishes an 18th app:
 
 1. Add it to the `APPS` table in `scripts/update.py` with a title and a
    one-line description.
@@ -142,10 +142,10 @@ When storytold publishes a 15th app:
   Never write `/etc/claude-code/managed-mcp.json`; it takes exclusive
   control of MCP. Defaults that are not headless go in `mcpArgs` in
   `modules/common.nix`. pdfcraft and lightcraft default to `--compact`
-  there (163 and 388 tools otherwise). photocraft denies all file access
-  without roots, so it gets `--automation-read-root /
-  --automation-write-root /` there. A bridged app enforces its own roots,
-  so drop them when you switch an app to `--connect`, `--attach` or
+  there (163 and 388 tools otherwise). photocraft, figcraft and anicraft deny
+  all file access without roots, so they get `--automation-read-root /
+  --automation-write-root /` there. Drop them when you switch an app to
+  `--connect` or `--attach`, except anicraft, which requires them even with
   `--bridge`; cadcraft, filmcraft, gridcraft and lightcraft reject them.
 - **Launching a GUI.** Running a GUI with an unknown flag such as `--help`
   opens a window instead of printing help. Use the `-cli` binary for

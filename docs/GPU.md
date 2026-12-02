@@ -57,7 +57,7 @@ that step touches and how to undo it.
 
 ## How the apps use the GPU
 
-All thirteen apps draw their windows with [wgpu](https://wgpu.rs), a
+All the apps draw their windows with [wgpu](https://wgpu.rs), a
 cross-platform GPU library, through egui/eframe. On macOS it uses Metal,
 which is part of the system; the rest of this section is about Linux. On
 Linux, wgpu has two backends:
@@ -378,6 +378,9 @@ App-specific switches:
 - PhotoCraft: `--safe-gpu`.
 - LightCraft: also reads `LIGHTCRAFT_GPU` and `LIGHTCRAFT_GPU_BACKEND`.
   These are undocumented upstream, so prefer the `WGPU_*` variables.
+- AniCraft: `ANICRAFT_GPU_BINNING` is in the binary, undocumented
+  upstream.
+- MaterialCraft and TextureCraft have only the generic `WGPU_*` switches.
 
 **Only `WGPU_BACKEND` and the two software-rendering commands have been
 tested** on these packages. `WGPU_POWER_PREF` and `WGPU_ADAPTER_NAME` are
