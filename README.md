@@ -562,7 +562,8 @@ The packaging in this repository is MIT. The apps are dual-licensed MIT or
 Apache-2.0 by storytold and Tangency Labs, and their bundled fonts are under
 the SIL Open Font License (see each package's `share/doc/<app>/`).
 SolidCraft's name, logo and icons are under Tangency Labs'
-[brand licence](https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND): this flake builds
-upstream's release on your machine, and redistributing that build under the
-SolidCraft name needs their permission. Its `meta.license` lists the brand
-licence (`free`, not `redistributable`).
+[brand licence](https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND):
+this flake downloads upstream's prebuilt release and patches it on your
+machine, and redistributing that build under the SolidCraft name needs their
+permission. Its `meta.license` lists the brand licence (`free`, not
+`redistributable`).

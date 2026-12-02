@@ -20,7 +20,7 @@ the separate CLI zip. It does not build from source. The outputs are:
 ## Layout
 
 ```text
-apps.json                 registry: version, tag, url + SRI hash per system (+ cli on darwin), per app
+apps.json                 registry: repo, version, tag, url + SRI hash per system (+ cli on darwin), optional brandLicense, per app
 package.nix               the ONE generic builder (Linux: autoPatchelfHook + wrapper; darwin: undmg + unzip)
 default.nix               { pkgs }: maps apps.json → packages, + craftapps-all
 flake.nix                 outputs; checks build every app, test each CLI and MCP server, eval the modules
