@@ -17,6 +17,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
       - run: nix flake check -L
+      - name: Verify macOS signatures
+        if: runner.os == 'macOS'
+        run: |
+          for app in $(jq -r 'keys[]' apps.json); do
+            nix build ".#$app" -o "result-$app"
+            codesign --verify --deep --strict "result-$app"/Applications/*.app
+          done
   automerge:
     needs: check
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/update/craft-apps'

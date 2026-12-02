@@ -6,7 +6,9 @@ on:
 permissions:
   actions: write
   contents: write
+  issues: write
   pull-requests: write
+concurrency: { group: update, cancel-in-progress: false }
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -46,3 +48,28 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run ci.yml --ref update/craft-apps
+      - name: Report update failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create update-failure --force --color B60205 --description "Daily Craft app update is failing"
+          issue=$(gh issue list --label update-failure --state open --json number -q '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --title "Daily Craft app update is failing" --label update-failure --body "$RUN_URL; see the log. Fix, then the next green run closes this issue."
+          fi
+      - name: Close resolved update failure
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          issue=$(gh issue list --label update-failure --state open --json number -q '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Fixed: $RUN_URL"
+          fi
