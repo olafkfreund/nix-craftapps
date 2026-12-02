@@ -4,7 +4,9 @@ Install the [ArtCraft](https://getartcraft.com/apps) Crafting Apps with Nix.
 
 [storytold](https://github.com/storytold) makes seventeen native creative apps,
 written in pure Rust. Each is an open-source, clean-room take on a familiar
-professional tool. This flake packages all seventeen for Linux and for macOS on
+professional tool. This flake packages all seventeen, plus SolidCraft by
+[Tangency Labs](https://github.com/tangency-labs/solidcraft) (its name and
+artwork are under a [brand licence](#license)), for Linux and for macOS on
 Apple silicon. It gives you packages to run directly, a **NixOS module**, a
 **nix-darwin module** and a **Home Manager module**, and you choose which apps
 to install.
@@ -22,6 +24,7 @@ to install.
 | `gridcraft`   | Excel         | Spreadsheets                       |
 | `soundcraft`  | Pro Tools     | Audio recording and editing        |
 | `cadcraft`    | AutoCAD       | CAD and drafting                   |
+| `solidcraft`  | SolidWorks    | Parametric 3D CAD                  |
 | `wordcraft`   | Word          | Word processing                    |
 | `deckcraft`   | PowerPoint    | Presentations and slide shows      |
 | `anicraft`    | Animate       | 2D animation                       |
@@ -80,7 +83,7 @@ nix shell github:olafkfreund/nix-craftapps#deckcraft
 deckcraft-cli --version
 ```
 
-To have all seventeen in a temporary shell:
+To have all eighteen in a temporary shell:
 
 ```sh
 nix shell github:olafkfreund/nix-craftapps
@@ -180,7 +183,7 @@ Rebuild with `sudo darwin-rebuild switch --flake .#my-mac`. nix-darwin puts
 the apps in `/Applications/Nix Apps`, and `photocraft` and `photocraft-cli` on
 your `PATH`.
 
-The apps are storytold's signed and notarized builds, copied unchanged, so
+The apps are upstream's signed and notarized builds, copied unchanged, so
 Gatekeeper opens them without a warning. macOS has no `/usr/share/fonts`
 problem and needs no GPU setup, so the nix-darwin module has no `linkFonts`.
 
@@ -344,7 +347,7 @@ All options live under `programs.craftapps`.
 | `apps.<name>.package`  | package         | this flake's | Use a different build, for example one wrapped with nixGL.                       |
 | `linkFonts`            | bool            | `true`       | **NixOS only.** Provide `/usr/share/fonts` (see [Fonts](#fonts)).                |
 | `mcp.enable`           | bool            | `false`      | Define an MCP server for every enabled app (see [MCP servers](#mcp-servers)).    |
-| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft, FigCraft and AniCraft: file roots `/`. |
+| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft, FigCraft and AniCraft: file roots `/`; SolidCraft: `--allow-any-path`. |
 | `mcp.servers`          | attrs           | read-only    | The resulting servers: one `{ command, args }` per enabled app.                  |
 | `skill.enable`         | bool            | `false`      | Install the agent skill (see [Agent skill](#agent-skill)).                       |
 
@@ -471,7 +474,7 @@ nix flake update nix-craftapps
 Then rebuild (`nixos-rebuild switch`, `darwin-rebuild switch` or
 `home-manager switch`).
 
-This repository checks storytold's releases every day. When a release is
+This repository checks storytold's and Tangency Labs' releases every day. When a release is
 out, a pull request adds it to `apps.json`, and CI builds and tests every app
 on x86_64 and aarch64 Linux and on Apple silicon macOS before the change is
 merged.
@@ -519,7 +522,8 @@ builds; there are none for Intel Macs. Check the spelling too: names are lower
 case, like `photocraft`.
 
 **An update broke an app.** Report it upstream at
-`https://github.com/storytold/<app>/issues`. Meanwhile, roll back as
+`https://github.com/storytold/<app>/issues` (SolidCraft:
+`https://github.com/tangency-labs/solidcraft/issues`). Meanwhile, roll back as
 described in [Updating](#updating), or pin one app to an older build with
 `apps.<name>.package`.
 
@@ -529,10 +533,10 @@ described in [Updating](#updating), or pin one app to an older build with
   hash for each architecture. Nix refuses any download whose hash doesn't
   match.
 - **`package.nix`** is one generic builder for every app.
-  - On macOS it unpacks storytold's universal DMG and CLI zip, puts the app
+  - On macOS it unpacks upstream's universal DMG and CLI zip, puts the app
     bundle in `Applications/` and both commands in `bin/`, and changes
     nothing inside them, so upstream's code signature stays valid.
-  - On Linux it unpacks storytold's official release tarball.
+  - On Linux it unpacks upstream's official release tarball.
   - It uses `autoPatchelfHook` to point the binaries at Nix's glibc and ALSA.
   - It puts the libraries the apps load at startup on their library path:
     OpenGL, Vulkan, Wayland, X11, xkbcommon and D-Bus.
@@ -546,7 +550,7 @@ described in [Updating](#updating), or pin one app to an older build with
 
 These are upstream's prebuilt binaries, not source builds: the
 `sourceProvenance` in each package's `meta` says `binaryNativeCode`. Building
-from source would mean compiling seventeen large Rust workspaces on every daily
+from source would mean compiling eighteen large Rust workspaces on every daily
 release.
 
 To work on this repository, start with [AGENTS.md](AGENTS.md). GPU details
@@ -555,5 +559,11 @@ are in [docs/GPU.md](docs/GPU.md).
 ## License
 
 The packaging in this repository is MIT. The apps are dual-licensed MIT or
-Apache-2.0 by storytold, and their bundled fonts are under the SIL Open Font
-License (see each package's `share/doc/<app>/`).
+Apache-2.0 by storytold and Tangency Labs, and their bundled fonts are under
+the SIL Open Font License (see each package's `share/doc/<app>/`).
+SolidCraft's name, logo and icons are under Tangency Labs'
+[brand licence](https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND):
+this flake downloads upstream's prebuilt release and patches it on your
+machine, and redistributing that build under the SolidCraft name needs their
+permission. Its `meta.license` lists the brand licence (`free`, not
+`redistributable`).

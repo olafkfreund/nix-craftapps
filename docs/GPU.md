@@ -381,6 +381,8 @@ App-specific switches:
 - AniCraft: `ANICRAFT_GPU_BINNING` is in the binary, undocumented
   upstream.
 - MaterialCraft and TextureCraft have only the generic `WGPU_*` switches.
+- SolidCraft: `SOLIDCRAFT_GPU`, `SOLIDCRAFT_GPU_PROBE` and
+  `SOLIDCRAFT_GPU_PROBE_TIMEOUT_MS` are in the binary, undocumented upstream.
 
 **Only `WGPU_BACKEND` and the two software-rendering commands have been
 tested** on these packages. `WGPU_POWER_PREF` and `WGPU_ADAPTER_NAME` are

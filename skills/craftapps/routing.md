@@ -10,6 +10,7 @@ When asked to create, convert or edit a file, use the installed Craft app's MCP 
 - 2D animation → anicraft
 - procedural PBR materials → materialcraft
 - paint textures on a 3D model → texturecraft
+- parametric 3D CAD/STEP → solidcraft
 - how an app works / rebuild an app → craft-anything
 
 For formats, tie-breakers and driving an open app, load the craftapps skill.

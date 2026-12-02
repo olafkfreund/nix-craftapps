@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh apps.json from the latest storytold releases.
+"""Refresh apps.json from the latest upstream releases (storytold, and Tangency Labs for SolidCraft).
 
 python3 scripts/update.py [app ...]   update (all apps if none given)
 python3 scripts/update.py --check     exit 1 if any app is behind, no writes
@@ -29,11 +29,29 @@ APPS = {
     "materialcraft": ("MaterialCraft", "Substance Designer-style node-based material designer"),
     "pdfcraft": ("PdfCraft", "Acrobat-style PDF reader, organizer and editor"),
     "photocraft": ("PhotoCraft", "Photoshop-style image editor"),
+    "solidcraft": (
+        "SolidCraft",
+        "Solidworks-style parametric 3D CAD",
+        "tangency-labs/solidcraft",
+        "io.tangencylabs.solidcraft",
+        "https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND",
+    ),
     "soundcraft": ("SoundCraft", "Pro Tools-style audio workstation"),
     "texturecraft": ("TextureCraft", "Substance Painter-style 3D texture painting"),
     "vectorcraft": ("VectorCraft", "Illustrator-style vector illustration"),
     "wordcraft": ("WordCraft", "Word-style word processor"),
 }
+
+
+def meta(app):
+    title, description, *rest = APPS[app]
+    return (
+        title,
+        description,
+        rest[0] if rest else f"storytold/{app}",
+        rest[1] if len(rest) > 1 else f"ai.storyteller.{app}",
+        rest[2] if len(rest) > 2 else None,
+    )
 
 
 def version_key(v):
@@ -87,7 +105,7 @@ def prefetch(url):
 def entry_for(app, release, old):
     version = release["tag_name"].removeprefix("v")
     assets = {a["name"]: a["browser_download_url"] for a in release["assets"]}
-    title, description = APPS[app]
+    title, description, repo, desktop_id, brand = meta(app)
     # Same URL, same file: a release that only gains a system re-downloads nothing.
     known = {
         s["url"]: s["hash"]
@@ -105,15 +123,18 @@ def entry_for(app, release, old):
     if missing or not sources:
         # Keep the old entry and retry next run: assets often upload one by one.
         raise RuntimeError(f"{release['tag_name']} lacks {sorted(missing) or 'release assets'}")
-    return {
+    entry = {
         "title": old.get("title", title),
         "description": old.get("description", description),
-        "repo": f"storytold/{app}",
+        "repo": repo,
         "version": version,
         "tag": release["tag_name"],
-        "desktopId": old.get("desktopId", f"ai.storyteller.{app}"),
+        "desktopId": old.get("desktopId", desktop_id),
         "sources": sources,
     }
+    if brand:
+        entry["brandLicense"] = brand
+    return entry
 
 
 def dump(registry):
@@ -121,6 +142,12 @@ def dump(registry):
 
 
 def self_test():
+    assert meta("photocraft")[2:] == ("storytold/photocraft", "ai.storyteller.photocraft", None)
+    assert meta("solidcraft")[2:] == (
+        "tangency-labs/solidcraft",
+        "io.tangencylabs.solidcraft",
+        "https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND",
+    )
     assert version_key("0.10.0") > version_key("0.9.9")
     assert asset_names("x", "1.2.3", "aarch64-linux") == ["x-1.2.3-linux-aarch64.tar.gz"]
     assert asset_names("x", "1.2.3", "aarch64-darwin") == [
@@ -140,6 +167,7 @@ def self_test():
         pass
     old = entry_for("x", rel, {"sources": {"x86_64-linux": {}}})
     assert old["version"] == "1.0.0"
+    assert "brandLicense" not in old
     assert gained_systems(old, rel, "x") is None
     rel["assets"].append(asset("x-1.0.0-macos-universal.dmg"))
     assert gained_systems(old, rel, "x") is None, "added darwin without its CLI zip"
@@ -151,6 +179,14 @@ def self_test():
     assert new["sources"]["aarch64-darwin"]["cli"]["hash"] == "sha256-x-cli-1.0.0-macos-universal.zip"
     assert gained_systems(new, {**rel, "tag_name": "v0.9.0"}, "x") is None
     assert gained_systems(new, {**rel, "tag_name": "v1.0.1"}, "x") == []
+    APPS["x"] = ("X", "x", "example/x", "example.x")
+    custom = entry_for("x", rel, {"sources": new["sources"]})
+    assert (custom["repo"], custom["desktopId"]) == ("example/x", "example.x")
+    saved = entry_for("x", rel, {**old, "desktopId": "saved.id"})
+    assert (saved["repo"], saved["desktopId"]) == ("example/x", "saved.id")
+    brand_url = "https://example.com/LICENSE-BRAND"
+    APPS["x"] += (brand_url,)
+    assert entry_for("x", rel, custom)["brandLicense"] == brand_url
     print("self-test ok")
 
 
@@ -164,7 +200,7 @@ def main(args):
     for app in names:
         old = registry.get(app, {})
         try:
-            release = latest_release(f"storytold/{app}")
+            release = latest_release(meta(app)[2])
             gained = gained_systems(old, release, app)
             if gained is None:
                 continue

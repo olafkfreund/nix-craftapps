@@ -29,6 +29,8 @@ let
     photocraft = roots;
     figcraft = roots;
     anicraft = roots;
+    # solidcraft limits files to its own folders by default and has no --automation-*-root flags.
+    solidcraft = [ "--allow-any-path" ];
   };
 in
 {

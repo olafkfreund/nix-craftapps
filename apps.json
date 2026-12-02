@@ -337,6 +337,33 @@
     "title": "PhotoCraft",
     "version": "0.23.1"
   },
+  "solidcraft": {
+    "brandLicense": "https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND",
+    "description": "Solidworks-style parametric 3D CAD",
+    "desktopId": "io.tangencylabs.solidcraft",
+    "repo": "tangency-labs/solidcraft",
+    "sources": {
+      "aarch64-darwin": {
+        "cli": {
+          "hash": "sha256-jT+hRaKT+Wuo/WpyILl9QaGSTLS+pQv1Rl+UQJpnq10=",
+          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.53.0/solidcraft-cli-0.53.0-macos-universal.zip"
+        },
+        "hash": "sha256-8Avn3sLs5DgfMZF3yVdPunvtHM76XYdrpj0m9onb7ao=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.53.0/solidcraft-0.53.0-macos-universal.dmg"
+      },
+      "aarch64-linux": {
+        "hash": "sha256-Zx2gxM+THVie7SSsBq8uNDYYuFChcXXhQjUjL9K2GRk=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.53.0/solidcraft-0.53.0-linux-aarch64.tar.gz"
+      },
+      "x86_64-linux": {
+        "hash": "sha256-eWpXg+S5h1F16a5pCy6kYFoE+c+yYLXzsOw0qoL8c9U=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.53.0/solidcraft-0.53.0-linux-x86_64.tar.gz"
+      }
+    },
+    "tag": "v0.53.0",
+    "title": "SolidCraft",
+    "version": "0.53.0"
+  },
   "soundcraft": {
     "description": "Pro Tools-style audio workstation",
     "desktopId": "ai.storyteller.soundcraft",

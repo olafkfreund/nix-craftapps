@@ -114,10 +114,21 @@ stdenv.mkDerivation (
       description = "${info.title}: ${info.description}";
       homepage = "https://github.com/${info.repo}";
       changelog = "https://github.com/${info.repo}/releases/tag/${info.tag}";
-      license = with lib.licenses; [
-        mit
-        asl20
-      ];
+      # The code is free; a brand licence restricts only the name and artwork, so
+      # no allowUnfree, but builds must not be republished under that name.
+      license =
+        with lib.licenses;
+        [
+          mit
+          asl20
+        ]
+        ++ lib.optional (info ? brandLicense) {
+          shortName = "LicenseRef-${info.title}-Brand";
+          fullName = "${info.title} Brand Licence";
+          url = info.brandLicense;
+          free = true;
+          redistributable = false;
+        };
       sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
       platforms = builtins.attrNames info.sources;
       mainProgram = name;
