@@ -116,7 +116,8 @@ If a flag is rejected, run `<app>-cli help` and use what it prints.
 Most servers (check `<app>-cli help`) can confine file access with `--automation-read-root DIR` and
 `--automation-write-root DIR` (repeatable on some apps). A root you leave
 out grants no access of that kind. The roots apply to the in-process
-engine only; a bridged app enforces its own, set when it was started.
+engine only; a bridged app enforces its own, set when it was started (AniCraft
+still needs both flags with `--bridge`).
 pdfcraft also takes `--root DIR`. Paths you pass to tools are then relative
 to, or must sit inside, these roots. If a read or save is refused, check
 the roots before anything else.

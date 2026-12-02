@@ -378,8 +378,8 @@ App-specific switches:
 - PhotoCraft: `--safe-gpu`.
 - LightCraft: also reads `LIGHTCRAFT_GPU` and `LIGHTCRAFT_GPU_BACKEND`.
   These are undocumented upstream, so prefer the `WGPU_*` variables.
-- AniCraft: reads `ANICRAFT_GPU_BINNING` (found in the binary, undocumented
-  upstream).
+- AniCraft: `ANICRAFT_GPU_BINNING` is in the binary, undocumented
+  upstream.
 - MaterialCraft and TextureCraft have only the generic `WGPU_*` switches.
 
 **Only `WGPU_BACKEND` and the two software-rendering commands have been
