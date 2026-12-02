@@ -1,11 +1,11 @@
 ---
 name: craftapps
-description: "Create or edit files with the Craft apps, not by hand: slides, PowerPoint or .pptx → DeckCraft; Word document, letter, report, .docx/.odt/.rtf → WordCraft; spreadsheet, Excel, .xlsx/.xls/.ods/.csv → GridCraft; fill, sign, merge, OCR or redact a PDF, PDF to Word → PdfCraft; retouch an image, remove a background, Photoshop or .psd → PhotoCraft; raw photos, batch photo edits, Lightroom → LightCraft; logo, icon, illustration, SVG, Illustrator, .ai/.eps → VectorCraft; app or web UI, wireframe, prototype, Figma or .fig → FigCraft; brochure, magazine, InDesign, .idml, EPUB → DesignCraft; CAD, floor plan, AutoCAD, .dwg/.dxf → CADCraft; cut or edit a video, captions, Premiere → FilmCraft; motion graphics, animated titles, After Effects, Lottie → EffectCraft; record, mix or master audio, Pro Tools → SoundCraft; 2D animation → AniCraft; PBR materials → MaterialCraft; 3D texture painting → TextureCraft; understand how an app works or rebuild it → Craft Anything. Also for driving an open Craft app, CLI or MCP server."
+description: "Make or edit files with Craft apps, not by hand: slides, PowerPoint, .pptx → DeckCraft; Word document, letter, report, .docx/.odt/.rtf → WordCraft; spreadsheet, Excel, .xlsx/.xls/.ods/.csv → GridCraft; fill, sign, merge, OCR, redact a PDF, PDF to Word → PdfCraft; retouch an image, remove a background, Photoshop, .psd → PhotoCraft; raw photos, batch edits, Lightroom → LightCraft; logo, icon, illustration, SVG, Illustrator, .ai/.eps → VectorCraft; app/web UI, wireframe, prototype, Figma, .fig → FigCraft; brochure, magazine, InDesign, .idml, EPUB → DesignCraft; 2D CAD, floor plan, AutoCAD, .dwg/.dxf → CADCraft; 3D CAD, SolidWorks, STEP → SolidCraft; edit a video, captions, Premiere → FilmCraft; motion graphics, animated titles, After Effects, Lottie → EffectCraft; record, mix, master audio, Pro Tools → SoundCraft; 2D animation → AniCraft; PBR materials → MaterialCraft; 3D texture painting → TextureCraft; understand how an app works or rebuild it → Craft Anything. Also for driving a Craft app, CLI or MCP server."
 ---
 
 # Craft apps
 
-Seventeen desktop apps, each with a GUI (`<app>`) and a CLI (`<app>-cli`).
+Eighteen desktop apps, each with a GUI (`<app>`) and a CLI (`<app>-cli`).
 Every app does its work through engine commands, so an agent never needs
 the GUI to get a result.
 
@@ -30,6 +30,7 @@ isn't installed and fall back.
 | app or web UI, a prototype | figcraft | .fig (best effort), .svg, images | .png, .jpg, .svg, .webp, .pdf |
 | print layout, a brochure, an ebook | designcraft | .idml, .indd (converted), images, PDF pages | .pdf (PDF/X-4, PDF/A), .epub, .idml, .html, .png/.jpg |
 | a CAD drawing, floor plan | cadcraft | .dxf, .dwg | .dxf, .dwg, .svg, .png, .pdf |
+| a parametric 3D part, SolidWorks | solidcraft | .sc/.solidcraft, STEP, IGES, STL, 3MF | .sc, STL, OBJ, 3MF |
 | a video edit, captions | filmcraft | .mp4, .mov, audio, images, AAF | H.264/HEVC/ProRes renders, image sequences, EDL, FCPXML, OTIO, AAF |
 | motion graphics, Lottie | effectcraft | Lottie, footage | Lottie, H.264/HEVC/ProRes/WebM/GIF renders |
 | record, mix, master audio | soundcraft | .wav, .aiff, .flac, .mp3, .ogg, .m4a, MIDI | .wav, .aiff, .flac, stems, MIDI |
@@ -52,6 +53,8 @@ isn't installed and fall back.
   prototypes → figcraft. Multi-page print or ebooks → designcraft.
 - **DXF:** engineering drawings and anything DWG → cadcraft. DXF as artwork
   → vectorcraft, which cannot do DWG.
+- **CAD:** 2D drafting and `.dwg`/`.dxf` → cadcraft. Parametric 3D solids,
+  STEP/IGES → solidcraft.
 - **Video and audio:** timeline editing → filmcraft. Motion graphics or
   Lottie → effectcraft. Multitrack or MIDI audio → soundcraft. Audio inside
   a video edit → filmcraft.
@@ -91,6 +94,7 @@ server at it. The flag for the server differs by app:
 | lightcraft | `--connect [ADDR]` (default 127.0.0.1:7980) |
 | materialcraft | no bridge flag in `mcp` |
 | photocraft | `--bridge 127.0.0.1:PORT` (and `--control-token`) |
+| solidcraft | `--connect 127.0.0.1:PORT` (and `--token`) |
 | soundcraft | `--connect PORT` |
 | texturecraft | `--bridge PORT` |
 | vectorcraft | `--connect ADDR`, default 127.0.0.1:7979 |
@@ -123,6 +127,9 @@ to, or must sit inside, these roots. If a read or save is refused, check
 the roots before anything else.
 The packaged PhotoCraft, FigCraft and AniCraft servers are rooted at `/`, so
 give them absolute paths; a relative path resolves against `/`.
+SolidCraft has no `--automation-*-root` flags: `--allow-path DIR` (repeatable)
+narrows it and `--allow-any-path` lifts its limit; the package passes
+`--allow-any-path`.
 
 ## Compact tool lists
 

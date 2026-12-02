@@ -1,5 +1,5 @@
 {
-  description = "The ArtCraft Crafting Apps (storytold) for Nix: 17 pure-Rust creative apps";
+  description = "The ArtCraft Crafting Apps for Nix: 17 by storytold plus SolidCraft by Tangency Labs (18 pure-Rust creative apps)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

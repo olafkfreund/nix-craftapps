@@ -5,12 +5,13 @@ For using the flake, read [README.md](README.md).
 
 ## What this repository is
 
-A Nix flake that packages the seventeen storytold "Craft" apps from their
+A Nix flake that packages the seventeen storytold "Craft" apps, plus
+SolidCraft by Tangency Labs, from their
 **prebuilt** releases: the Linux tarballs, and on macOS the universal DMG plus
 the separate CLI zip. It does not build from source. The outputs are:
 
 - one package per app, for x86_64-linux, aarch64-linux and aarch64-darwin;
-- `default`, which is all seventeen apps;
+- `default`, which is all eighteen apps;
 - an overlay;
 - a NixOS module, a nix-darwin module and a Home Manager module, all under
   `programs.craftapps`;
@@ -39,7 +40,7 @@ scripts/update.py         refreshes apps.json from GitHub releases (stdlib only)
 ## Commands
 
 ```sh
-nix flake check -L                  # builds all 17, runs the cli, mcp, skill, (darwin-)module + hm-module checks
+nix flake check -L                  # builds all 18, runs the cli, mcp, skill, (darwin-)module + hm-module checks
 nix build .#photocraft              # one app
 nix fmt                             # nixfmt
 python3 scripts/update.py --self-test   # offline tests of the updater
@@ -83,10 +84,12 @@ you changed a workflow, run `actionlint` too.
 
 ## Adding a new Craft app
 
-When storytold publishes an 18th app:
+When a 19th app appears:
 
 1. Add it to the `APPS` table in `scripts/update.py` with a title and a
-   one-line description.
+   one-line description. An app outside storytold also gives its GitHub
+   `repo` and `desktop_id` as the third and fourth fields, and a brand
+   licence URL as the fifth if it has one (SolidCraft does).
 2. Run `python3 scripts/update.py <newapp>`. It writes the `apps.json` entry.
 3. Run `nix build .#<newapp>`. autoPatchelf must report `0 dependencies could
    not be satisfied`, and `<newapp>-cli --version` must print the version.
@@ -147,6 +150,9 @@ When storytold publishes an 18th app:
   --automation-write-root /` there. Drop them when you switch an app to
   `--connect` or `--attach`, except anicraft, which requires them even with
   `--bridge`; cadcraft, filmcraft, gridcraft and lightcraft reject them.
+  solidcraft has no `--automation-*-root` flags; it defaults to
+  `--allow-any-path` there and bridges with `--connect 127.0.0.1:PORT
+  [--token T]`.
 - **Launching a GUI.** Running a GUI with an unknown flag such as `--help`
   opens a window instead of printing help. Use the `-cli` binary for
   anything headless.
