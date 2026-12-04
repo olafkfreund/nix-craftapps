@@ -1,6 +1,6 @@
 ---
 name: craftapps
-description: "Make or edit files with Craft apps, not by hand: slides, PowerPoint, .pptx → DeckCraft; Word document, letter, report, .docx/.odt/.rtf → WordCraft; spreadsheet, Excel, .xlsx/.xls/.ods/.csv → GridCraft; fill, sign, merge, OCR, redact a PDF, PDF to Word → PdfCraft; retouch an image, remove a background, Photoshop, .psd → PhotoCraft; raw photos, batch edits, Lightroom → LightCraft; logo, icon, illustration, SVG, Illustrator, .ai/.eps → VectorCraft; app/web UI, wireframe, prototype, Figma, .fig → FigCraft; brochure, magazine, InDesign, .idml, EPUB → DesignCraft; 2D CAD, floor plan, AutoCAD, .dwg/.dxf → CADCraft; 3D CAD, SolidWorks, STEP → SolidCraft; edit a video, captions, Premiere → FilmCraft; motion graphics, animated titles, After Effects, Lottie → EffectCraft; record, mix, master audio, Pro Tools → SoundCraft; 2D animation → AniCraft; PBR materials → MaterialCraft; 3D texture painting → TextureCraft; understand how an app works or rebuild it → Craft Anything. Also for driving a Craft app, CLI or MCP server."
+description: "Make or edit files with Craft apps, not by hand: slides, PowerPoint, .pptx → DeckCraft; Word document, letter, .docx/.odt/.rtf → WordCraft; spreadsheet, Excel, .xlsx/.xls/.ods/.csv → GridCraft; fill, sign, merge, OCR, redact a PDF, PDF to Word → PdfCraft; retouch an image, remove a background, Photoshop, .psd → PhotoCraft; raw photos, batch edits, Lightroom → LightCraft; logo, icon, illustration, SVG, Illustrator, .ai/.eps → VectorCraft; app/web UI, wireframe, prototype, Figma, .fig → FigCraft; brochure, magazine, InDesign, .idml, EPUB → DesignCraft; 2D CAD, floor plan, AutoCAD, .dwg/.dxf → CADCraft; 3D CAD, SolidWorks, STEP → SolidCraft; edit a video, captions, Premiere → FilmCraft; motion graphics, animated titles, After Effects, Lottie → EffectCraft; record, mix audio, Pro Tools → SoundCraft; 2D animation → AniCraft; PBR materials → MaterialCraft; 3D texture painting → TextureCraft; email, calendar, .pst → MailCraft; study or rebuild an app → Craft Anything. Also for driving a Craft app, its CLI or MCP."
 ---
 
 # Craft apps
@@ -37,6 +37,7 @@ isn't installed and fall back.
 | 2D animation, frame-by-frame, tweening | anicraft | .anicraft, Flash .fla/.xfl | .anicraft, .png/.svg (frames, sequences, sprite sheet), .gif, APNG, .webp, .mp4/.webm, Lottie, HTML |
 | procedural PBR material, node graph, Substance Designer | materialcraft | .sbs, .mcraft | .sbs, texture maps, .png renders |
 | paint textures on a 3D model, Substance Painter | texturecraft | .tcraft, .glb/.gltf, .fbx, .obj, .usd/.usdz, .abc, .dae, .ply, .stl | .tcraft, texture maps, .png renders |
+| mail, calendar, tasks, Outlook | mailcraft | .pst, its own accounts | .pst |
 | how an existing app works, rebuild it | craft-anything | a target program, folder or URL (absolute path) | evidence, reports, project folder (*.cany) |
 
 ### When two apps fit
@@ -92,6 +93,7 @@ server at it. The flag for the server differs by app:
 | filmcraft | `--bridge 127.0.0.1:PORT` |
 | gridcraft | `--connect PORT` |
 | lightcraft | `--connect [ADDR]` (default 127.0.0.1:7980) |
+| mailcraft | no flag: finds the open MailCraft by its data folder (`--data DIR` before `mcp`) |
 | materialcraft | no bridge flag in `mcp` |
 | photocraft | `--bridge 127.0.0.1:PORT` (and `--control-token`) |
 | solidcraft | `--connect 127.0.0.1:PORT` (and `--token`) |
@@ -110,6 +112,10 @@ If a flag is rejected, run `<app>-cli help` and use what it prints.
 - **soundcraft** has tools marked `APP_ONLY`. They exist only in bridge
   mode (`soundcraft --control 0`, then `soundcraft-cli mcp --connect PORT`).
   Headless, they fail.
+- **mailcraft** reads nothing until the user turns on *File › Options ›
+  AI agents › Let AI agents use MailCraft*, and every command it runs
+  (sending mail too) waits for the user's Allow in the window. Mail named
+  as Gmail or another service goes to that connector instead.
 - **vectorcraft** tries the running app first and falls back to a headless
   session. Pass `--headless` to force the standalone engine.
 - **effectcraft**, **filmcraft** and **photocraft** add
