@@ -259,6 +259,32 @@
     "title": "LightCraft",
     "version": "0.22.0"
   },
+  "mailcraft": {
+    "description": "Outlook-style email, calendar and tasks",
+    "desktopId": "io.github.zidan44.MailCraft",
+    "repo": "ZIDAN44/mailcraft",
+    "sources": {
+      "aarch64-darwin": {
+        "cli": {
+          "hash": "sha256-GEMGTxZy65Q1+1+LZrTFQKJL+9JiJ1Qxt7C8Arm58Kk=",
+          "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.44.0/mailcraft-cli-0.44.0-macos-universal.zip"
+        },
+        "hash": "sha256-AJ3becDYDp8Iz6PoLLTHaj7a89DxFFEDM7COf4vqWhE=",
+        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.44.0/mailcraft-0.44.0-macos-universal.dmg"
+      },
+      "aarch64-linux": {
+        "hash": "sha256-buMPxob79rpFgqhlM8at9Cr/E88PHILoZFr4EE2G8RY=",
+        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.44.0/mailcraft-0.44.0-linux-aarch64.tar.gz"
+      },
+      "x86_64-linux": {
+        "hash": "sha256-dQY3yIvJLmIOi4sNt/5JzkM0AnpznaJJ8zR8X9jCMoY=",
+        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.44.0/mailcraft-0.44.0-linux-x86_64.tar.gz"
+      }
+    },
+    "tag": "v0.44.0",
+    "title": "MailCraft",
+    "version": "0.44.0"
+  },
   "materialcraft": {
     "description": "Substance Designer-style node-based material designer",
     "desktopId": "ai.storyteller.materialcraft",

@@ -88,6 +88,15 @@ the GPU:
 - after a GPU failure it switches to the CPU renderer for the rest of the
   session by itself.
 
+**MailCraft's own fallback.** When no graphics adapter can show its window,
+MailCraft starts once more on Mesa's software renderer
+(`LIBGL_ALWAYS_SOFTWARE=1`) by itself, unless `WGPU_BACKEND` or
+`WGPU_ADAPTER_NAME` chose the adapter. To start on the software renderer
+directly, set `LIBGL_ALWAYS_SOFTWARE=1`. `MAILCRAFT_GPU_SOFTWARE` is
+MailCraft's own marker for that restart, not a setting. This comes from
+upstream's source (`apps/mailcraft/src/window/start_again.rs`) and has not
+been tested here.
+
 ## NixOS
 
 ### AMD and Intel

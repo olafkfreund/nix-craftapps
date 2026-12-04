@@ -11,6 +11,7 @@ When asked to create, convert or edit a file, use the installed Craft app's MCP 
 - procedural PBR materials → materialcraft
 - paint textures on a 3D model → texturecraft
 - parametric 3D CAD/STEP → solidcraft
+- local mail, calendar, tasks, .pst → mailcraft (Gmail etc. via their own connector)
 - how an app works / rebuild an app → craft-anything
 
 For formats, tie-breakers and driving an open app, load the craftapps skill.

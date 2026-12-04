@@ -6,7 +6,8 @@ Install the [ArtCraft](https://getartcraft.com/apps) Crafting Apps with Nix.
 written in pure Rust. Each is an open-source, clean-room take on a familiar
 professional tool. This flake packages all seventeen, plus SolidCraft by
 [Tangency Labs](https://github.com/tangency-labs/solidcraft) (its name and
-artwork are under a [brand licence](#license)), for Linux and for macOS on
+artwork are under a [brand licence](#license)) and MailCraft by
+[ZIDAN44](https://github.com/ZIDAN44/mailcraft), for Linux and for macOS on
 Apple silicon. It gives you packages to run directly, a **NixOS module**, a
 **nix-darwin module** and a **Home Manager module**, and you choose which apps
 to install.
@@ -28,6 +29,7 @@ to install.
 | `wordcraft`   | Word          | Word processing                    |
 | `deckcraft`   | PowerPoint    | Presentations and slide shows      |
 | `anicraft`    | Animate       | 2D animation                       |
+| `mailcraft`   | Outlook       | Email, calendar and tasks          |
 | `materialcraft` | Substance Designer | Node-based materials          |
 | `texturecraft` | Substance Painter | 3D texture painting             |
 | `craft-anything` | — | Study how software works and craft your own |
@@ -83,7 +85,7 @@ nix shell github:olafkfreund/nix-craftapps#deckcraft
 deckcraft-cli --version
 ```
 
-To have all eighteen in a temporary shell:
+To have all nineteen in a temporary shell:
 
 ```sh
 nix shell github:olafkfreund/nix-craftapps
@@ -333,6 +335,27 @@ programs.craftapps = {
 };
 ```
 
+**MailCraft, in or out.** MailCraft is an email client, so it is the app you
+are most likely to want on its own or not at all. Leave it out of
+everything, or install it alone:
+
+```nix
+# everything except MailCraft
+programs.craftapps = {
+  enable = true;
+  enableAll = true;
+  apps.mailcraft.enable = false;
+};
+
+# only MailCraft
+programs.craftapps = {
+  enable = true;
+  apps.mailcraft.enable = true;
+};
+```
+
+Leaving it out also drops its MCP server.
+
 Both work the same in the NixOS, nix-darwin and Home Manager modules.
 
 ## Option reference
@@ -347,7 +370,7 @@ All options live under `programs.craftapps`.
 | `apps.<name>.package`  | package         | this flake's | Use a different build, for example one wrapped with nixGL.                       |
 | `linkFonts`            | bool            | `true`       | **NixOS only.** Provide `/usr/share/fonts` (see [Fonts](#fonts)).                |
 | `mcp.enable`           | bool            | `false`      | Define an MCP server for every enabled app (see [MCP servers](#mcp-servers)).    |
-| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft, FigCraft and AniCraft: file roots `/`; SolidCraft: `--allow-any-path`. |
+| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft, FigCraft and AniCraft: file roots `/`; SolidCraft: `--allow-any-path`; MailCraft: none (it gates agents itself). |
 | `mcp.servers`          | attrs           | read-only    | The resulting servers: one `{ command, args }` per enabled app.                  |
 | `skill.enable`         | bool            | `false`      | Install the agent skill (see [Agent skill](#agent-skill)).                       |
 
@@ -420,6 +443,15 @@ drive a running GUI instead, or to add file-root flags, set the arguments:
 programs.craftapps.apps.photocraft.mcp.args = [ "mcp" "--bridge" "127.0.0.1:<port>" ];
 ```
 
+MailCraft's server reads your mail, calendar, tasks and people, so it does
+nothing until you turn on **File › Options › AI agents › Let AI agents use
+MailCraft** in the app. There you can also keep accounts from agents. Each
+command an agent asks to run waits for your **Allow** in MailCraft's window,
+unless you chose **Always allow** for that command; **Always allow every
+command** still asks before sending mail, unless you always allowed sending
+on its own. It needs no extra arguments; for a data
+folder other than the default, use `[ "--data" "<dir>" "mcp" ]`.
+
 The entries use store paths. Home Manager refreshes them on every switch;
 anything you copied from `/etc/craftapps/mcp.json` by hand goes stale after a
 rebuild that updates the apps.
@@ -474,7 +506,7 @@ nix flake update nix-craftapps
 Then rebuild (`nixos-rebuild switch`, `darwin-rebuild switch` or
 `home-manager switch`).
 
-This repository checks storytold's and Tangency Labs' releases every day. When a release is
+This repository checks storytold's, Tangency Labs' and ZIDAN44's releases every day. When a release is
 out, a pull request adds it to `apps.json`, and CI builds and tests every app
 on x86_64 and aarch64 Linux and on Apple silicon macOS before the change is
 merged.
@@ -523,7 +555,8 @@ case, like `photocraft`.
 
 **An update broke an app.** Report it upstream at
 `https://github.com/storytold/<app>/issues` (SolidCraft:
-`https://github.com/tangency-labs/solidcraft/issues`). Meanwhile, roll back as
+`https://github.com/tangency-labs/solidcraft/issues`; MailCraft:
+`https://github.com/ZIDAN44/mailcraft/issues`). Meanwhile, roll back as
 described in [Updating](#updating), or pin one app to an older build with
 `apps.<name>.package`.
 
@@ -550,7 +583,7 @@ described in [Updating](#updating), or pin one app to an older build with
 
 These are upstream's prebuilt binaries, not source builds: the
 `sourceProvenance` in each package's `meta` says `binaryNativeCode`. Building
-from source would mean compiling eighteen large Rust workspaces on every daily
+from source would mean compiling nineteen large Rust workspaces on every daily
 release.
 
 To work on this repository, start with [AGENTS.md](AGENTS.md). GPU details
@@ -559,7 +592,7 @@ are in [docs/GPU.md](docs/GPU.md).
 ## License
 
 The packaging in this repository is MIT. The apps are dual-licensed MIT or
-Apache-2.0 by storytold and Tangency Labs, and their bundled fonts are under
+Apache-2.0 by storytold, Tangency Labs and ZIDAN44, and their bundled fonts are under
 the SIL Open Font License (see each package's `share/doc/<app>/`).
 SolidCraft's name, logo and icons are under Tangency Labs'
 [brand licence](https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND):
