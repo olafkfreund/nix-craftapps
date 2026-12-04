@@ -445,9 +445,11 @@ programs.craftapps.apps.photocraft.mcp.args = [ "mcp" "--bridge" "127.0.0.1:<por
 
 MailCraft's server reads your mail, calendar, tasks and people, so it does
 nothing until you turn on **File › Options › AI agents › Let AI agents use
-MailCraft** in the app. There you can also keep accounts from agents, and
-every command an agent asks to run, sending mail included, waits for your
-**Allow** in MailCraft's window. It needs no extra arguments; for a data
+MailCraft** in the app. There you can also keep accounts from agents. Each
+command an agent asks to run waits for your **Allow** in MailCraft's window,
+unless you chose **Always allow** for that command; **Always allow every
+command** still asks before sending mail, unless you always allowed sending
+on its own. It needs no extra arguments; for a data
 folder other than the default, use `[ "--data" "<dir>" "mcp" ]`.
 
 The entries use store paths. Home Manager refreshes them on every switch;

@@ -1,6 +1,6 @@
 ---
 name: craftapps
-description: "Make or edit files with Craft apps, not by hand: slides, PowerPoint, .pptx → DeckCraft; Word document, letter, .docx/.odt/.rtf → WordCraft; spreadsheet, Excel, .xlsx/.xls/.ods/.csv → GridCraft; fill, sign, merge, OCR, redact a PDF, PDF to Word → PdfCraft; retouch an image, remove a background, Photoshop, .psd → PhotoCraft; raw photos, batch edits, Lightroom → LightCraft; logo, icon, illustration, SVG, Illustrator, .ai/.eps → VectorCraft; app/web UI, wireframe, prototype, Figma, .fig → FigCraft; brochure, magazine, InDesign, .idml, EPUB → DesignCraft; 2D CAD, floor plan, AutoCAD, .dwg/.dxf → CADCraft; 3D CAD, SolidWorks, STEP → SolidCraft; edit a video, captions, Premiere → FilmCraft; motion graphics, animated titles, After Effects, Lottie → EffectCraft; record, mix audio, Pro Tools → SoundCraft; 2D animation → AniCraft; PBR materials → MaterialCraft; 3D texture painting → TextureCraft; email, calendar, .pst → MailCraft; study or rebuild an app → Craft Anything. Also for driving a Craft app, its CLI or MCP."
+description: "Make or edit files with Craft apps, not by hand: slides, PowerPoint, .pptx → DeckCraft; Word document, letter, .docx/.odt/.rtf → WordCraft; spreadsheet, Excel, .xlsx/.xls/.ods/.csv → GridCraft; fill, sign, merge, OCR, redact a PDF, PDF to Word → PdfCraft; retouch an image, remove a background, Photoshop, .psd → PhotoCraft; raw photos, batch edits, Lightroom → LightCraft; logo, icon, illustration, SVG, Illustrator, .ai/.eps → VectorCraft; app/web UI, wireframe, prototype, Figma, .fig → FigCraft; brochure, magazine, InDesign, .idml, EPUB → DesignCraft; 2D CAD, floor plan, AutoCAD, .dwg/.dxf → CADCraft; 3D CAD, SolidWorks, STEP → SolidCraft; video edit, captions, Premiere → FilmCraft; motion graphics, animated titles, After Effects, Lottie → EffectCraft; record, mix audio, Pro Tools → SoundCraft; 2D animation → AniCraft; PBR materials → MaterialCraft; 3D texture painting → TextureCraft; email, calendar, tasks, .pst → MailCraft; study or rebuild an app → Craft Anything. Also for driving a Craft app, CLI or MCP."
 ---
 
 # Craft apps
@@ -112,10 +112,13 @@ If a flag is rejected, run `<app>-cli help` and use what it prints.
 - **soundcraft** has tools marked `APP_ONLY`. They exist only in bridge
   mode (`soundcraft --control 0`, then `soundcraft-cli mcp --connect PORT`).
   Headless, they fail.
-- **mailcraft** reads nothing until the user turns on *File › Options ›
-  AI agents › Let AI agents use MailCraft*, and every command it runs
-  (sending mail too) waits for the user's Allow in the window. Mail named
-  as Gmail or another service goes to that connector instead.
+- **mailcraft**: use only its MCP server for the user's mail, never
+  `mailcraft-cli read`, `search` or `send`, which skip MailCraft's consent
+  for agents. The server reads nothing until the user turns on *File ›
+  Options › AI agents › Let AI agents use MailCraft*; if it says agents
+  are not let in, stop and ask the user. Each command waits for the
+  user's Allow in the window unless they chose Always allow for it. Mail
+  named as Gmail or another service goes to that connector instead.
 - **vectorcraft** tries the running app first and falls back to a headless
   session. Pass `--headless` to force the standalone engine.
 - **effectcraft**, **filmcraft** and **photocraft** add
