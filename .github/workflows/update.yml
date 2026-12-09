@@ -21,12 +21,12 @@ jobs:
         id: update
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # Write the summary even when the script fails, or GITHUB_OUTPUT is left without its EOF.
         run: |
-          {
-            echo 'summary<<EOF'
-            python3 scripts/update.py
-            echo EOF
-          } >> "$GITHUB_OUTPUT"
+          status=0
+          summary=$(python3 scripts/update.py) || status=$?
+          { echo 'summary<<EOF'; echo "$summary"; echo EOF; } >> "$GITHUB_OUTPUT"
+          exit "$status"
       - run: nix flake check -L
       - uses: peter-evans/create-pull-request@v7
         id: pr
