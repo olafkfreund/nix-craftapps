@@ -6,12 +6,12 @@ For using the flake, read [README.md](README.md).
 ## What this repository is
 
 A Nix flake that packages the seventeen storytold "Craft" apps, plus
-SolidCraft by Tangency Labs, from their
+SolidCraft by Tangency Labs and MailCraft by ZIDAN44, from their
 **prebuilt** releases: the Linux tarballs, and on macOS the universal DMG plus
 the separate CLI zip. It does not build from source. The outputs are:
 
 - one package per app, for x86_64-linux, aarch64-linux and aarch64-darwin;
-- `default`, which is all eighteen apps;
+- `default`, which is all nineteen apps;
 - an overlay;
 - a NixOS module, a nix-darwin module and a Home Manager module, all under
   `programs.craftapps`;
@@ -40,7 +40,7 @@ scripts/update.py         refreshes apps.json from GitHub releases (stdlib only)
 ## Commands
 
 ```sh
-nix flake check -L                  # builds all 18, runs the cli, mcp, skill, (darwin-)module + hm-module checks
+nix flake check -L                  # builds all 19, runs the cli, mcp, skill, (darwin-)module + hm-module checks
 nix build .#photocraft              # one app
 nix fmt                             # nixfmt
 python3 scripts/update.py --self-test   # offline tests of the updater
@@ -87,7 +87,7 @@ you changed a workflow, run `actionlint` too.
 
 ## Adding a new Craft app
 
-When a 19th app appears:
+When a 20th app appears:
 
 1. Add it to the `APPS` table in `scripts/update.py` with a title and a
    one-line description. An app outside storytold also gives its GitHub
@@ -157,7 +157,9 @@ When a 19th app appears:
   `--headless` there (drop it, keep the roots, to drive the window); cadcraft, filmcraft, gridcraft and lightcraft reject them.
   solidcraft has no `--automation-*-root` flags; it defaults to
   `--allow-any-path` there and bridges with `--connect 127.0.0.1:PORT
-  [--token T]`.
+  [--token T]`. mailcraft needs no args: it gates agents in its own
+  settings and finds the open app by its data folder (`--data DIR`
+  before `mcp`).
 - **Launching a GUI.** Running a GUI with an unknown flag such as `--help`
   opens a window instead of printing help. Use the `-cli` binary for
   anything headless.

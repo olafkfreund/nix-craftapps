@@ -26,6 +26,12 @@ APPS = {
     "filmcraft": ("FilmCraft", "Premiere-style video editor"),
     "gridcraft": ("GridCraft", "Excel-style spreadsheet"),
     "lightcraft": ("LightCraft", "Lightroom-style photo library and raw processor"),
+    "mailcraft": (
+        "MailCraft",
+        "Outlook-style email, calendar and tasks",
+        "ZIDAN44/mailcraft",
+        "io.github.zidan44.MailCraft",
+    ),
     "materialcraft": ("MaterialCraft", "Substance Designer-style node-based material designer"),
     "pdfcraft": ("PdfCraft", "Acrobat-style PDF reader, organizer and editor"),
     "photocraft": ("PhotoCraft", "Photoshop-style image editor"),
@@ -153,6 +159,7 @@ def self_test():
         "io.tangencylabs.solidcraft",
         "https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND",
     )
+    assert meta("mailcraft")[2:] == ("ZIDAN44/mailcraft", "io.github.zidan44.MailCraft", None)
     assert version_key("0.10.0") > version_key("0.9.9")
     assert asset_names("x", "1.2.3", "aarch64-linux") == ["x-1.2.3-linux-aarch64.tar.gz"]
     assert asset_names("x", "1.2.3", "aarch64-darwin") == [
