@@ -62,7 +62,8 @@ you changed a workflow, run `actionlint` too.
   identical tarball layout: `bin/<app>`, `bin/<app>-cli`, and
   `share/{applications,icons,metainfo,mime,doc}`. On macOS every app has a
   DMG holding one `.app`, and a zip holding
-  `<app>-cli-<version>-macos-universal/<app>-cli`. The executable is the
+  `<app>-cli-<version>-macos-universal/<app>-cli` (SolidCraft 0.58+:
+  `-macos-aarch64`, which `update.py` takes when there is no universal zip). The executable is the
   bundle's `CFBundleExecutable`, which `package.nix` reads from `Info.plist`
   (the `.app` name can differ: `Craft Anything.app` runs `craft-anything`).
   `Contents/MacOS` may also hold the CLI, so `package.nix` names the
@@ -75,7 +76,9 @@ you changed a workflow, run `actionlint` too.
 - **Every system, always.** `update.py` refuses a release that lacks a
   system the previous entry had. That's deliberate, because assets often
   upload one at a time. Don't relax it to make an update pass. A darwin
-  entry needs both the DMG and the CLI zip.
+  entry needs both the DMG and a CLI zip (universal, else aarch64). Such an
+  app is held back (old entry kept, a `held back` line in the PR body and a
+  run warning) while the other apps still update.
 - **No x86_64-darwin.** The DMGs are universal, but nixpkgs dropped
   x86_64-darwin in 26.11, so the flake cannot evaluate it.
 - **Python is stdlib only.** The update workflow runs it on a bare runner.
@@ -145,11 +148,13 @@ When a 20th app appears:
   Never write `/etc/claude-code/managed-mcp.json`; it takes exclusive
   control of MCP. Defaults that are not headless go in `mcpArgs` in
   `modules/common.nix`. pdfcraft and lightcraft default to `--compact`
-  there (163 and 388 tools otherwise). photocraft, figcraft and anicraft deny
-  all file access without roots, so they get `--automation-read-root /
-  --automation-write-root /` there. Drop them when you switch an app to
-  `--connect` or `--attach`, except anicraft, which requires them even with
-  `--bridge`; cadcraft, filmcraft, gridcraft and lightcraft reject them.
+  there (163 and 388 tools otherwise). photocraft, figcraft, anicraft,
+  texturecraft (0.7+) and wordcraft (0.20+) deny all file access without
+  roots, so they get `--automation-read-root / --automation-write-root /`
+  there. Drop them when you switch an app to `--connect` or `--attach`,
+  except anicraft, which requires them even with `--bridge`; texturecraft
+  and wordcraft would send calls to their open window, so they also get
+  `--headless` there (drop it, keep the roots, to drive the window); cadcraft, filmcraft, gridcraft and lightcraft reject them.
   solidcraft has no `--automation-*-root` flags; it defaults to
   `--allow-any-path` there and bridges with `--connect 127.0.0.1:PORT
   [--token T]`. mailcraft needs no args: it gates agents in its own
