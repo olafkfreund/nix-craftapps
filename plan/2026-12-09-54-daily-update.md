@@ -178,3 +178,11 @@ None yet.
 - agy-plan r2 F1 step 2's `--check solidcraft` cannot show the fix: `--check` never calls `entry_for` (update.py:210) => fixed (plan: live check moved to the step-4 dry run)
 - agy-plan r2 F2 bridge-mode `--help` read from the old pins (0.19.1, 0.6.1) says nothing about 0.21.0 / 0.7.2 => fixed (plan: read from the new builds in step 4)
 - agy-plan r2 F3 line numbers wrong (anicraft at common.nix:31, raise at update.py:125) => fixed (plan: lines corrected)
+- codex-diff r1: not obtained (agent-mcp ask: Codex had no file access under the "no shell commands" prompt; returned no review)
+- agy-diff r1: 2 findings
+- agy-diff r1 F1 entry_for downloads every available asset before raising Incomplete, so a held-back app re-downloads daily => fixed (c067fdf; self-test asserts nothing is prefetched)
+- agy-diff r1 F2 SKILL.md roots paragraph contradicts the new TextureCraft row => fixed (c067fdf)
+- codex-diff r2: 3 findings
+- codex-diff r2 F1 [blocker] wordcraft 0.20+ / texturecraft 0.7+ route MCP calls to the open window unless --headless => deferred: #55 (the pinned 0.19.1 and 0.6.1 reject --headless: initialize returned no result; add after the update lands)
+- codex-diff r2 F2 bridge rows describe only the new versions, not the pinned 0.19.1 / 0.6.1 => fixed (SKILL.md rows now give both)
+- codex-diff r2 F3 a universal CLI zip appearing later under the same tag is never picked up => rejected: the aarch64 zip is valid for the only darwin system this flake builds

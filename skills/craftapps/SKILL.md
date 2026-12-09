@@ -96,9 +96,9 @@ server at it. The flag for the server differs by app:
 | photocraft | `--bridge 127.0.0.1:PORT` (and `--control-token`) |
 | solidcraft | `--connect 127.0.0.1:PORT` (and `--token`) |
 | soundcraft | `--connect PORT` |
-| texturecraft | no flag: finds the open window itself while agents are allowed in it (`--bridge PORT` is deprecated); the roots then replace its agent folders |
+| texturecraft | 0.7+: no flag, finds the open window itself while agents are allowed in it (`--bridge PORT` deprecated), the roots then replace its agent folders; 0.6: `--bridge PORT` |
 | vectorcraft | `--connect ADDR`, default 127.0.0.1:7979 |
-| wordcraft | no flag: finds the open window itself while AI agents are on (`--connect` is deprecated and ignored) |
+| wordcraft | 0.20+: no flag, finds the open window itself while AI agents are on (`--connect` ignored); 0.19: `--connect HOST:PORT`, without the root flags |
 | craft-anything | no bridge flag; `--inbox DIR` passes questions and approvals to the open app |
 | pdfcraft | no bridge in `mcp`; see below |
 
