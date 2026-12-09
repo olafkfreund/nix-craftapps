@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 issue: 54
 spec: spec/2026-12-09-54-daily-update.md
 tiers:
