@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 issue: 54
 intent: intent/2026-12-09-54-daily-update.md
 ---
