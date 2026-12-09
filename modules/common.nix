@@ -29,8 +29,9 @@ let
     photocraft = roots;
     figcraft = roots;
     anicraft = roots;
-    texturecraft = roots;
-    wordcraft = roots;
+    # texturecraft and wordcraft send calls to the open window while agents are allowed in it; --headless keeps them standalone.
+    texturecraft = roots ++ [ "--headless" ];
+    wordcraft = roots ++ [ "--headless" ];
     # solidcraft limits files to its own folders by default and has no --automation-*-root flags.
     solidcraft = [ "--allow-any-path" ];
   };

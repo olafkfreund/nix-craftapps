@@ -153,7 +153,8 @@ When a 19th app appears:
   roots, so they get `--automation-read-root / --automation-write-root /`
   there. Drop them when you switch an app to `--connect` or `--attach`,
   except anicraft, which requires them even with `--bridge`; texturecraft
-  and wordcraft find their open window by themselves and keep the roots; cadcraft, filmcraft, gridcraft and lightcraft reject them.
+  and wordcraft would send calls to their open window, so they also get
+  `--headless` there (drop it, keep the roots, to drive the window); cadcraft, filmcraft, gridcraft and lightcraft reject them.
   solidcraft has no `--automation-*-root` flags; it defaults to
   `--allow-any-path` there and bridges with `--connect 127.0.0.1:PORT
   [--token T]`.
