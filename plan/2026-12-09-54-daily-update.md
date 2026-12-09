@@ -4,12 +4,14 @@ issue: 54
 spec: spec/2026-12-09-54-daily-update.md
 tiers:
   1: "light — two mcpArgs lines and a comment, checked by the mcp check"
-  2: "standard — new branch logic in the updater, regression-checked by --self-test and a dry run"
+  2: "standard — new branch logic in the updater, regression-checked by --self-test and the step-4 dry run"
   3: "light — one workflow step, checked by actionlint"
-  4: "light — documentation, checked by grep"
-  5: "light — runs checks only, no edits"
+  4: "light — runs checks in a scratch worktree, no repo edits"
+  5: "light — documentation, checked by grep and the skill check"
+  6: "light — runs checks only, no edits"
 reviewers:
   - "codex (plan): agent-team plan review; step 2 is standard"
+  - "agy (plan): owner asked for agy as well"
   - "codex (diff): agent-team diff review by a provider other than the implementer (Claude)"
 files:
   - modules/common.nix
@@ -51,43 +53,42 @@ before committing.
 
 ## Steps
 
-1. `modules/common.nix:15-21`: comment becomes "photocraft, figcraft,
-   anicraft, wordcraft and texturecraft deny all file access without
-   roots; / matches the other servers, which are unrestricted."; in
-   `mcpArgs` after `anicraft = roots;` add `texturecraft = roots;` and
-   `wordcraft = roots;`. Also run `texturecraft-cli mcp --help` and
-   `wordcraft-cli help` to see whether bridge mode (`--bridge`/`--connect`)
-   keeps or rejects the roots, for step 4.
-   → verify by `nix build .#checks.x86_64-linux.mcp -L` (current pins:
-   passes) and, in step 5, the dry run with the new versions.
+1. `modules/common.nix:15`: comment becomes "photocraft, figcraft,
+   anicraft, texturecraft and wordcraft deny all file access without
+   roots; / matches the other servers, which are unrestricted."; after
+   `anicraft = roots;` (line 31) add `texturecraft = roots;` and
+   `wordcraft = roots;`.
+   → verify by `nix build .#checks.x86_64-linux.mcp -L` on the current
+   pins (wordcraft 0.19.1 and texturecraft 0.6.1 answer `initialize` with
+   the roots: checked 2026-12-09).
    Deps: none
    Traps: none
 
 2. `scripts/update.py`:
-   - `asset_names(app, version, system, names=())` (~line 61): darwin
+   - `asset_names(app, version, system, names=())` (line 61): darwin
      returns `[dmg, cli]` where `cli` is
      `f"{app}-cli-{version}-macos-universal.zip"` if it is in `names` or
      `names` is empty, else `f"{app}-cli-{version}-macos-aarch64.zip"`.
      Linux unchanged.
-   - `systems_in` (~72) and `entry_for` (~124) pass the release's asset
-     names.
-   - `class Incomplete(RuntimeError)`; `entry_for`'s "lacks" raise uses it.
-   - `main` (~205): `except Incomplete as e:` prints
-     `f"{app}: held back: {e}"` to stdout and
-     `f"::warning::{app}: held back: {e}"` to stderr, no `failed.append`;
-     the generic `except` stays.
-   - `self_test` (~144): existing asset_names asserts keep passing; add
-     (a) a release with only `x-cli-1.0.0-macos-aarch64.zip` → darwin
+   - `systems_in` (line 71) and `entry_for` (the call at line 118) pass
+     the release's asset names.
+   - `class Incomplete(RuntimeError)`; the "lacks" raise at line 125 uses
+     it.
+   - `main` (lines 199-218): `except Incomplete as e:` before the generic
+     `except`, prints `f"{app}: held back: {e}"` to stdout and
+     `f"::warning::{app}: held back: {e}"` to stderr, no `failed.append`.
+   - `self_test` (line 144): existing asserts keep passing; add
+     (a) a release with only `x-cli-1.0.0-macos-aarch64.zip` → the darwin
      source's cli url ends in `-macos-aarch64.zip`; (b) both zips →
      universal chosen; (c) an old entry with aarch64-darwin and a release
-     without any darwin asset → `entry_for` raises `Incomplete`.
-   → verify by `python3 scripts/update.py --self-test` (prints
-   `self-test ok`) and `python3 scripts/update.py --check solidcraft`
-   (reports solidcraft behind, no "lacks").
+     without darwin assets → `entry_for` raises `Incomplete`.
+   → verify by `python3 scripts/update.py --self-test` (`self-test ok`);
+   the live check is step 4.
    Deps: none
-   Traps: stdlib only; keep `--check` semantics.
+   Traps: stdlib only; `--check` semantics unchanged.
 
-3. `.github/workflows/update.yml` "Update apps.json" step body becomes:
+3. `.github/workflows/update.yml` "Update apps.json" step body (lines
+   24-29) becomes:
    ```sh
    status=0
    summary=$(python3 scripts/update.py) || status=$?
@@ -99,31 +100,37 @@ before committing.
    Deps: none
    Traps: run actionlint.
 
-4. Docs: add WordCraft/TextureCraft to the rooted lists at
-   `README.md:350`, `llms.txt:16`, `AGENTS.md:148-151` (MCP trap; plus
-   their bridge behaviour from step 1), `skills/craftapps/SKILL.md:128`
-   (and the bridge table row for texturecraft/wordcraft if step 1 shows
-   they need the roots with a bridge, as anicraft does). `AGENTS.md:65`:
-   the CLI zip folder is `<app>-cli-<version>-macos-universal` or
-   `-macos-aarch64`; `AGENTS.md:75-78`: a darwin entry needs the DMG and a
-   CLI zip (universal, else aarch64), and an incomplete release is held
-   back while the other apps update.
-   → verify by `grep -n "AniCraft\|anicraft" README.md llms.txt AGENTS.md
-   skills/craftapps/SKILL.md` showing WordCraft/TextureCraft next to it,
-   and the `skill` check passing.
+4. Dry run in a scratch worktree of the branch (no repo edits):
+   `GITHUB_TOKEN=$(gh auth token) python3 scripts/update.py` → exit 0,
+   nine updates incl. `solidcraft: 0.54.1 -> 0.59.0`, no "held back";
+   the new solidcraft darwin `cli.url` ends in `-macos-aarch64.zip`;
+   `nix flake check -L` → pass. In the same worktree, read
+   `texturecraft-cli mcp --help` and `wordcraft-cli help` from the NEW
+   builds (0.7.2, 0.21.0) to see whether bridge mode keeps or rejects
+   the roots, for step 5. Remove the worktree; its apps.json is not
+   committed.
    Deps: 1, 2
-   Traps: SKILL.md description untouched (1,0xx limit).
-
-5. Verification (manager, p620):
-   - `python3 scripts/update.py --self-test`; `nix flake check -L` on the
-     branch; actionlint.
-   - Dry run in a scratch worktree of the branch:
-     `python3 scripts/update.py` → exit 0, nine updates incl.
-     `solidcraft: 0.54.1 -> 0.59.0`; then `nix flake check -L` → pass.
-     Discard the worktree (apps.json is not committed).
-   → evidence recorded below.
-   Deps: 1-4
    Traps: never commit the dry-run apps.json.
+
+5. Docs: add WordCraft and TextureCraft to the rooted lists at
+   `README.md:350`, `llms.txt:16`, `AGENTS.md:148-152` (MCP trap, plus
+   their bridge behaviour from step 4), `skills/craftapps/SKILL.md:128`
+   (and the bridge-table rows if step 4 shows they need the roots with a
+   bridge, as anicraft does). `AGENTS.md:65`: the CLI zip folder is
+   `<app>-cli-<version>-macos-universal` or `-macos-aarch64`;
+   `AGENTS.md:75-78`: a darwin entry needs the DMG and a CLI zip
+   (universal, else aarch64), and an incomplete release is held back
+   while the other apps update.
+   → verify by `grep -n "AniCraft\|anicraft" README.md llms.txt AGENTS.md
+   skills/craftapps/SKILL.md` showing WordCraft and TextureCraft beside it,
+   and `nix build .#checks.x86_64-linux.skill`.
+   Deps: 4
+   Traps: SKILL.md description untouched.
+
+6. Final checks on the branch: `python3 scripts/update.py --self-test`,
+   `nix flake check -L`, actionlint → evidence below.
+   Deps: 1-5
+   Traps: none
 
 ## Post-merge
 
@@ -153,3 +160,10 @@ None yet.
 ## Evidence
 
 ## Review triage
+
+- codex-plan r1: not obtained (Codex pane status "weekly 0% left"; the request never started)
+- agy-plan r1: not obtained (run cb00daa8: failed, reason denied_actions; its first shell command was blocked)
+- agy-plan r2: 3 findings
+- agy-plan r2 F1 step 2's `--check solidcraft` cannot show the fix: `--check` never calls `entry_for` (update.py:210) => fixed (plan: live check moved to the step-4 dry run)
+- agy-plan r2 F2 bridge-mode `--help` read from the old pins (0.19.1, 0.6.1) says nothing about 0.21.0 / 0.7.2 => fixed (plan: read from the new builds in step 4)
+- agy-plan r2 F3 line numbers wrong (anicraft at common.nix:31, raise at update.py:125) => fixed (plan: lines corrected)
