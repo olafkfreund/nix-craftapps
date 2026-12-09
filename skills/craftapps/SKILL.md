@@ -96,9 +96,9 @@ server at it. The flag for the server differs by app:
 | photocraft | `--bridge 127.0.0.1:PORT` (and `--control-token`) |
 | solidcraft | `--connect 127.0.0.1:PORT` (and `--token`) |
 | soundcraft | `--connect PORT` |
-| texturecraft | `--bridge PORT` |
+| texturecraft | 0.7+: no flag, finds the open window itself while agents are allowed in it (`--bridge PORT` deprecated), the roots then replace its agent folders; 0.6: `--bridge PORT` |
 | vectorcraft | `--connect ADDR`, default 127.0.0.1:7979 |
-| wordcraft | `--connect HOST:PORT` |
+| wordcraft | 0.20+: no flag, finds the open window itself while AI agents are on (`--connect` ignored); 0.19: `--connect HOST:PORT`, without the root flags |
 | craft-anything | no bridge flag; `--inbox DIR` passes questions and approvals to the open app |
 | pdfcraft | no bridge in `mcp`; see below |
 
@@ -121,11 +121,12 @@ Most servers (check `<app>-cli help`) can confine file access with `--automation
 `--automation-write-root DIR` (repeatable on some apps). A root you leave
 out grants no access of that kind. The roots apply to the in-process
 engine only; a bridged app enforces its own, set when it was started (AniCraft
-still needs both flags with `--bridge`).
+still needs both flags with `--bridge`). TextureCraft differs: with its open
+window, the roots replace that window's agent folders.
 pdfcraft also takes `--root DIR`. Paths you pass to tools are then relative
 to, or must sit inside, these roots. If a read or save is refused, check
 the roots before anything else.
-The packaged PhotoCraft, FigCraft and AniCraft servers are rooted at `/`, so
+The packaged PhotoCraft, FigCraft, AniCraft, TextureCraft and WordCraft servers are rooted at `/`, so
 give them absolute paths; a relative path resolves against `/`.
 SolidCraft has no `--automation-*-root` flags: `--allow-path DIR` (repeatable)
 narrows it and `--allow-any-path` lifts its limit; the package passes

@@ -12,7 +12,7 @@ let
   available = craftapps pkgs;
   names = builtins.attrNames (lib.importJSON ../apps.json);
   enabled = builtins.filter (name: cfg.apps.${name}.enable) names;
-  # photocraft, figcraft and anicraft deny all file access without roots; / matches the other servers, which are unrestricted.
+  # photocraft, figcraft, anicraft, texturecraft and wordcraft deny all file access without roots; / matches the other servers, which are unrestricted.
   roots = [
     "--automation-read-root"
     "/"
@@ -29,6 +29,8 @@ let
     photocraft = roots;
     figcraft = roots;
     anicraft = roots;
+    texturecraft = roots;
+    wordcraft = roots;
     # solidcraft limits files to its own folders by default and has no --automation-*-root flags.
     solidcraft = [ "--allow-any-path" ];
   };
