@@ -159,6 +159,17 @@ None yet.
 
 ## Evidence
 
+- 1: `nix build .#checks.x86_64-linux.mcp -L` → exit 0 (current pins, roots for wordcraft 0.19.1 and texturecraft 0.6.1)
+- 1 red: `nix flake check -L` on the 2026-12-07 update run → "texturecraft: no initialize result" (mcp needs --read-root and --write-root)
+- 2: `python3 scripts/update.py --self-test` → self-test ok (new aarch64-zip, universal-wins and Incomplete cases)
+- 2 red: `python3 scripts/update.py` on main, 2026-12-09 → "solidcraft: FAILED: v0.59.0 lacks ['aarch64-darwin']", exit 1
+- 3: `nix run nixpkgs#actionlint -- .github/workflows/*.yml` → no output, exit 0
+- 4: `python3 scripts/update.py` (scratch worktree) → exit 0, 9 updates incl. "solidcraft: 0.54.1 -> 0.59.0", no stderr; solidcraft darwin cli url ends "-macos-aarch64.zip"
+- 4: `nix flake check -L` (scratch worktree, all 9 updates) → exit 0
+- 4: `texturecraft-cli mcp --help` (0.7.2) → finds the open window itself, `--bridge` deprecated, roots replace agent folders; `wordcraft-cli help` (0.21.0) → `--connect` deprecated and ignored
+- 5: `nix build .#checks.x86_64-linux.skill` → skill description: 1023 chars, exit 0
+- 6: `python3 scripts/update.py --self-test` → self-test ok; actionlint → clean; `nix flake check -L` → all checks passed!
+
 ## Review triage
 
 - codex-plan r1: not obtained (Codex pane status "weekly 0% left"; the request never started)
