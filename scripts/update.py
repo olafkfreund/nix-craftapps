@@ -117,16 +117,17 @@ def entry_for(app, release, old):
         for s in (src, src.get("cli", {}))
         if s
     }
+    available = systems_in(app, release)
+    missing = set(old.get("sources", SYSTEMS)) - available
+    if missing or not available:
+        # Keep the old entry and retry next run: assets often upload one by one.
+        raise Incomplete(f"{release['tag_name']} lacks {sorted(missing) or 'release assets'}")
     sources = {}
-    for system in sorted(systems_in(app, release)):
+    for system in sorted(available):
         main, *cli = ({"url": assets[n]} for n in asset_names(app, version, system, assets))
         for s in (main, *cli):
             s["hash"] = known.get(s["url"]) or prefetch(s["url"])
         sources[system] = main | ({"cli": cli[0]} if cli else {})
-    missing = set(old.get("sources", SYSTEMS)) - set(sources)
-    if missing or not sources:
-        # Keep the old entry and retry next run: assets often upload one by one.
-        raise Incomplete(f"{release['tag_name']} lacks {sorted(missing) or 'release assets'}")
     entry = {
         "title": old.get("title", title),
         "description": old.get("description", description),
@@ -186,11 +187,13 @@ def self_test():
     assert entry_for("x", arm, new)["sources"]["aarch64-darwin"]["cli"]["url"].endswith("-macos-aarch64.zip")
     both = {**arm, "assets": arm["assets"] + [asset("x-cli-1.0.0-macos-universal.zip")]}
     assert entry_for("x", both, new)["sources"]["aarch64-darwin"]["cli"]["url"].endswith("-macos-universal.zip")
+    prefetched.clear()
     try:
-        entry_for("x", {**arm, "assets": arm["assets"][:1]}, new)
+        entry_for("x", {"tag_name": "v1.0.1", "assets": [asset("x-1.0.1-linux-x86_64.tar.gz")]}, new)
         raise AssertionError("accepted a release without its darwin assets")
     except Incomplete:
         pass
+    assert prefetched == [], "downloaded assets of a release it held back"
     assert gained_systems(new, {**rel, "tag_name": "v0.9.0"}, "x") is None
     assert gained_systems(new, {**rel, "tag_name": "v1.0.1"}, "x") == []
     APPS["x"] = ("X", "x", "example/x", "example.x")

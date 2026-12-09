@@ -121,7 +121,8 @@ Most servers (check `<app>-cli help`) can confine file access with `--automation
 `--automation-write-root DIR` (repeatable on some apps). A root you leave
 out grants no access of that kind. The roots apply to the in-process
 engine only; a bridged app enforces its own, set when it was started (AniCraft
-still needs both flags with `--bridge`).
+still needs both flags with `--bridge`). TextureCraft differs: with its open
+window, the roots replace that window's agent folders.
 pdfcraft also takes `--root DIR`. Paths you pass to tools are then relative
 to, or must sit inside, these roots. If a read or save is refused, check
 the roots before anything else.
