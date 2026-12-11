@@ -344,24 +344,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-HZCWxD7fheKwOdxP76Iuvjji6C6rTpcT9+oeLUt+d1E=",
-          "url": "https://github.com/storytold/photocraft/releases/download/v0.24.4/photocraft-cli-0.24.4-macos-universal.zip"
+          "hash": "sha256-VVDv7q5siZh0beZ4FqWtXTUKCsnbIEVvbadzgQ+/Uwo=",
+          "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-cli-0.24.6-macos-universal.zip"
         },
-        "hash": "sha256-MrkfIpg9afjnTqp8VUW7Xr1VaMu5rCT7EUt4drVMk+Y=",
-        "url": "https://github.com/storytold/photocraft/releases/download/v0.24.4/photocraft-0.24.4-macos-universal.dmg"
+        "hash": "sha256-JzdKNISTMABZJzysS49i3cLXMrlGuQvsQoIOtvgPIRc=",
+        "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-htK77ervmt86yRRZuvKgCLP+DIKknDdu9rjWWoN9zcs=",
-        "url": "https://github.com/storytold/photocraft/releases/download/v0.24.4/photocraft-0.24.4-linux-aarch64.tar.gz"
+        "hash": "sha256-MpCZze4gqLt5ONgOgM8dGcC3C+G6NZ1lOq61mLrUTn8=",
+        "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-/MrB2ksEp+hRsgWo2rPAt+X/htvqLZqU82H+7biMWXM=",
-        "url": "https://github.com/storytold/photocraft/releases/download/v0.24.4/photocraft-0.24.4-linux-x86_64.tar.gz"
+        "hash": "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk=",
+        "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.24.4",
+    "tag": "v0.24.6",
     "title": "PhotoCraft",
-    "version": "0.24.4"
+    "version": "0.24.6"
   },
   "solidcraft": {
     "brandLicense": "https://github.com/tangency-labs/solidcraft/blob/main/LICENSE-BRAND",
@@ -371,24 +371,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-soIEAlJW9LThJT4oKZ+3AO6lK7lkeWuCUBXM7kIHk+I=",
-          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.0/solidcraft-cli-0.60.0-macos-aarch64.zip"
+          "hash": "sha256-t4E9ZUdXxU8DqdTWn+cndRL8heFUvdaqtOBSQY4Mwvk=",
+          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-cli-0.60.2-macos-aarch64.zip"
         },
-        "hash": "sha256-z0IIFr0rp4WV+V5o8/R0eF6n9vKoHB1U2uE2JfACBJk=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.0/solidcraft-0.60.0-macos-universal.dmg"
+        "hash": "sha256-5hmcK2puZu9n6a+deOaWLDJuI4n0j820EiKPGTaM/zs=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-0.60.2-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-ufy/QMpaELILnct54ma5/BRslJWKXUm4OIWPgsvca5Y=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.0/solidcraft-0.60.0-linux-aarch64.tar.gz"
+        "hash": "sha256-Q8LQHE9VFWYtmVJGdG4OEtHGG3Kl4Uj8PfVzjmFISBE=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-0.60.2-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-yUymh6SLWinzmIfoymIEGMnoF8jwWTBUq27OfVl/pW8=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.0/solidcraft-0.60.0-linux-x86_64.tar.gz"
+        "hash": "sha256-yxYcm014zJtlS8xqZOakD4DdaEBqaYBJKHOet/UAzoM=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-0.60.2-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.60.0",
+    "tag": "v0.60.2",
     "title": "SolidCraft",
-    "version": "0.60.0"
+    "version": "0.60.2"
   },
   "soundcraft": {
     "description": "Pro Tools-style audio workstation",
