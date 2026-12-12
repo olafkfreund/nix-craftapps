@@ -371,24 +371,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-t4E9ZUdXxU8DqdTWn+cndRL8heFUvdaqtOBSQY4Mwvk=",
-          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-cli-0.60.2-macos-aarch64.zip"
+          "hash": "sha256-QgOWThJDhWFh9iIR3CHV2Xcnp0r2lnO4/FAjUHqk7lc=",
+          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.62.0/solidcraft-cli-0.62.0-macos-aarch64.zip"
         },
-        "hash": "sha256-5hmcK2puZu9n6a+deOaWLDJuI4n0j820EiKPGTaM/zs=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-0.60.2-macos-universal.dmg"
+        "hash": "sha256-OGQEpxcnk27t1vCzmqCi+PmiyPSqjbzy6/3jtEYMtc0=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.62.0/solidcraft-0.62.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-Q8LQHE9VFWYtmVJGdG4OEtHGG3Kl4Uj8PfVzjmFISBE=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-0.60.2-linux-aarch64.tar.gz"
+        "hash": "sha256-WVWBudS9XI0ccrwDvtqAC74r+ymu/RgEjm3w2aGPG5Q=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.62.0/solidcraft-0.62.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-yxYcm014zJtlS8xqZOakD4DdaEBqaYBJKHOet/UAzoM=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-0.60.2-linux-x86_64.tar.gz"
+        "hash": "sha256-1HPj5n0dmiS4kwkMUz3d0n7cJ1KI5NbrOBmREXPCvxw=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.62.0/solidcraft-0.62.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.60.2",
+    "tag": "v0.62.0",
     "title": "SolidCraft",
-    "version": "0.60.2"
+    "version": "0.62.0"
   },
   "soundcraft": {
     "description": "Pro Tools-style audio workstation",
