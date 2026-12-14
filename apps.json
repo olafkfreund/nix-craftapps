@@ -240,24 +240,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-6+j3+PjlUtlctGpcaYxIQeYChDCIK1ww8u/tAepNb7A=",
-          "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-cli-0.22.0-macos-universal.zip"
+          "hash": "sha256-v7xwiRMUofZIbSPB4vAmTTtrKUzQUxBBvkCX+tx2sLo=",
+          "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-cli-0.23.0-macos-universal.zip"
         },
-        "hash": "sha256-KWWDqXcdXBRSXTKkP3AnVpkwOmkQd09J8U5NyvMajCQ=",
-        "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-macos-universal.dmg"
+        "hash": "sha256-ArPZG0zcQJz0I6BEOQbyde4mmT7icFJU8wPdKgAbXcE=",
+        "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-Qahx8E8nTrBsIV+RrwHvyTtiRrA89432vVYX1zUlA2g=",
-        "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-aarch64.tar.gz"
+        "hash": "sha256-FqXwA/MgePHWJql5aJ3fA0bAnqL07jdyKNrFfR9vZdU=",
+        "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-EDsxeAR752jSn4hhYwhgSjR0wwVXW9QvkiEDk58VJGw=",
-        "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.tar.gz"
+        "hash": "sha256-Io4UjZj478Of92K1Jm1ErqZaMCd4AY+HG2F8XOAX8Ws=",
+        "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.22.0",
+    "tag": "v0.23.0",
     "title": "LightCraft",
-    "version": "0.22.0"
+    "version": "0.23.0"
   },
   "mailcraft": {
     "description": "Outlook-style email, calendar and tasks",
@@ -371,24 +371,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-GR4DVEuW/5vdEnBXx62PpuH+OVxPdsOV/k85L+n6U1Y=",
-          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-cli-0.63.0-macos-aarch64.zip"
+          "hash": "sha256-nFHjnFZhyq86oL+G4q+UxhT4mcFcyWgkh+o1TGMaPzE=",
+          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.64.0/solidcraft-cli-0.64.0-macos-aarch64.zip"
         },
-        "hash": "sha256-NLOHGXbZ8/3LOyJc+04zA49dwCCuVpOyaObpv0FF29s=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-macos-universal.dmg"
+        "hash": "sha256-ub3L4X9rSBSU5EN+93c0yU4fmaoZbt0e/1AyhJjN930=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.64.0/solidcraft-0.64.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-ftbkHNKsjpCzaTils7oefQ5Yh5VnqMJiBKuQ3ZLy61c=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-linux-aarch64.tar.gz"
+        "hash": "sha256-TjkTv1TPLIDNXyIiFw5SUXXln6XTpyWKNbEp7EDN9So=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.64.0/solidcraft-0.64.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-l81W1NoAiIjT5P5pZ6803P8AI/NYJFqNVAni4eb0rI8=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-linux-x86_64.tar.gz"
+        "hash": "sha256-IX9heK4wShTsboAV5fPVAiKIk6D/iIEqUOOtnbAMxlE=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.64.0/solidcraft-0.64.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.63.0",
+    "tag": "v0.64.0",
     "title": "SolidCraft",
-    "version": "0.63.0"
+    "version": "0.64.0"
   },
   "soundcraft": {
     "description": "Pro Tools-style audio workstation",
