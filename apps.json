@@ -162,24 +162,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-GK+nzOjiRvfE4kPLGQ9CONbPKct05Jqend5K+tblib0=",
-          "url": "https://github.com/storytold/figcraft/releases/download/v0.20.0/figcraft-cli-0.20.0-macos-universal.zip"
+          "hash": "sha256-4HV17Cim2CLyIzmDxgJMNFfBUaRT4ntIYlVEPhKJoh8=",
+          "url": "https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-cli-0.21.0-macos-universal.zip"
         },
-        "hash": "sha256-hiJJw8axqBS9kB5tVydQKTJLhKoQF15O2bBA511ziH4=",
-        "url": "https://github.com/storytold/figcraft/releases/download/v0.20.0/figcraft-0.20.0-macos-universal.dmg"
+        "hash": "sha256-VNyMSa4uEjF5DTnbgZ/1nP7Ck+5x+uJQmLYbL/HuT9Q=",
+        "url": "https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-0.21.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-wU2gKCK0mXdv5vfaI6LJCMpgN2IthvN+TiWj4xbWePo=",
-        "url": "https://github.com/storytold/figcraft/releases/download/v0.20.0/figcraft-0.20.0-linux-aarch64.tar.gz"
+        "hash": "sha256-8omqecByCyl5pUqouIhv4ae4YBfD060IbBbGpspfzXU=",
+        "url": "https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-0.21.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-+UrJTUQV7VPYgHIH2cxFBhYv7H3VeAnEoZkERX8q+CY=",
-        "url": "https://github.com/storytold/figcraft/releases/download/v0.20.0/figcraft-0.20.0-linux-x86_64.tar.gz"
+        "hash": "sha256-ie/h7jz90duZr+MZQoBFBBUJod7B5krdzdPgZmLlZ7c=",
+        "url": "https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-0.21.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.20.0",
+    "tag": "v0.21.0",
     "title": "FigCraft",
-    "version": "0.20.0"
+    "version": "0.21.0"
   },
   "filmcraft": {
     "description": "Premiere-style video editor",
@@ -266,24 +266,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-9EsiqQlvPfWre0uRvWCXTGZ+F/xz04cvMymzlQWC8jM=",
-          "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.45.0/mailcraft-cli-0.45.0-macos-universal.zip"
+          "hash": "sha256-Hc/qOa0fCAw/9NcsjVrga0/frHyhh5Y4yHSGkkdQ34o=",
+          "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.46.0/mailcraft-cli-0.46.0-macos-universal.zip"
         },
-        "hash": "sha256-Gz56OUsp9AXWRtnbC37ao2hjv7iJeYp9vVHcINSFM+U=",
-        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.45.0/mailcraft-0.45.0-macos-universal.dmg"
+        "hash": "sha256-zUyukpwu/7fwuzReMJhgmj/Ec6UnPGpgQGcK24/PIaQ=",
+        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.46.0/mailcraft-0.46.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-ck5hCQceOBiiGTueoOLXH4Tq7Mr+vAmAHxYpJS17+SM=",
-        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.45.0/mailcraft-0.45.0-linux-aarch64.tar.gz"
+        "hash": "sha256-+2S1y7Gq+JlZ8/usJh+NLKnfMTVlfiOa6arcxTQTzmI=",
+        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.46.0/mailcraft-0.46.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-qsBug92hq8loOQp+w4L17e+RotfKD1axmojpY3GTwkA=",
-        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.45.0/mailcraft-0.45.0-linux-x86_64.tar.gz"
+        "hash": "sha256-MCJxZKQPbC5gqs9Bc7dr1riuVCajzeFrrgnRyB2gjnw=",
+        "url": "https://github.com/ZIDAN44/mailcraft/releases/download/v0.46.0/mailcraft-0.46.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.45.0",
+    "tag": "v0.46.0",
     "title": "MailCraft",
-    "version": "0.45.0"
+    "version": "0.46.0"
   },
   "materialcraft": {
     "description": "Substance Designer-style node-based material designer",
@@ -449,24 +449,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-ta3liRsksnrtik+FTYoG/pXCTCAx0zSm5Xn4K9D8NjE=",
-          "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-cli-0.25.3-macos-universal.zip"
+          "hash": "sha256-EKdz0P528AK4Y2gjwaSxAYI15lAnNTDgwv48eC3nKw4=",
+          "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-cli-0.26.0-macos-universal.zip"
         },
-        "hash": "sha256-FAAkzi8hrUZyB/TYeqfoFQJM/B5Jw+SrJtGalCE1xvE=",
-        "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-macos-universal.dmg"
+        "hash": "sha256-RfFsETZZIr4MQSy/cgOuxLhzDdWg0Ng2ZO06071+RPs=",
+        "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-Gmhw5AxG2LoIqp+zqb9boOeugm3EMmm4pyoBP6MpKyI=",
-        "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-linux-aarch64.tar.gz"
+        "hash": "sha256-H+DOIm/wYKaUdil1JGB3p+j3qjHdhCQaj9ga3MYEF7w=",
+        "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-58MxsmYnN5KEMUS7vaWJrZXNvLecIQ/zPV4Q/zU5lfE=",
-        "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-linux-x86_64.tar.gz"
+        "hash": "sha256-Rq8QVCnb95nhFQEj7RnkDFRuz+Knept5Cim3Q4zkhpE=",
+        "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.25.3",
+    "tag": "v0.26.0",
     "title": "VectorCraft",
-    "version": "0.25.3"
+    "version": "0.26.0"
   },
   "wordcraft": {
     "description": "Word-style word processor",
