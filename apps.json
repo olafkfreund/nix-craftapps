@@ -32,24 +32,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-GEGdlsw4TATBk5w14+c/0ZWPGVRAo21nAERpEi/0sgI=",
-          "url": "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-cli-0.21.0-macos-universal.zip"
+          "hash": "sha256-MNEtSKhKFVHJnitn1KsLzUXGEv/Cnank5wIGzfTNuik=",
+          "url": "https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-cli-0.22.1-macos-universal.zip"
         },
-        "hash": "sha256-5bZDITk65NLdOiTDIOV7fY1Jd8Cxt+xifuEaQwgBnBw=",
-        "url": "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-macos-universal.dmg"
+        "hash": "sha256-7uotPmyiGVcOZlZmF0jYvqEirAfWIHa9B8xhx2wMor8=",
+        "url": "https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-0.22.1-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-ML70FXUAQEg4OqoMQQCarcJBPcNK6BbSiCYtX7OlFfc=",
-        "url": "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-aarch64.tar.gz"
+        "hash": "sha256-x21aXgFRpL7aH8hGTVTekmkopSQeuCSi89BhzhFAuvk=",
+        "url": "https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-0.22.1-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q=",
-        "url": "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.tar.gz"
+        "hash": "sha256-WRofgEHDFCyr0lhJ4ncYI7qUkLb2pIWxjrhZXlw2zSs=",
+        "url": "https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-0.22.1-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.21.0",
+    "tag": "v0.22.1",
     "title": "CADCraft",
-    "version": "0.21.0"
+    "version": "0.22.1"
   },
   "craft-anything": {
     "description": "study how software works and craft your own version",
@@ -371,24 +371,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-5KRzaBSYsaugXeW0vbDvsFojUqzUSaANrCd6rCSHMR0=",
-          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.66.0/solidcraft-cli-0.66.0-macos-aarch64.zip"
+          "hash": "sha256-zvyl+eVeXnuhXoRLN9+Q2DMKO5UgICapzlKh3LMaKnk=",
+          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.67.1/solidcraft-cli-0.67.1-macos-aarch64.zip"
         },
-        "hash": "sha256-KvX3IZWMXQ4/3L+cmBeNDxklsg0zN9UHxQfYnRee5Tc=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.66.0/solidcraft-0.66.0-macos-universal.dmg"
+        "hash": "sha256-JHzY2T0v53Z73nfzODgkvFjWLYam6Rgzhg7WYEdFGmM=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.67.1/solidcraft-0.67.1-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-hk8CkGv5A/c94WHHWQkHrF1OydxK0UZ77fB7fPVub9Q=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.66.0/solidcraft-0.66.0-linux-aarch64.tar.gz"
+        "hash": "sha256-hyOKyhkDx1KWuCjanHJly4+hDBmCtYHiBiyxCsVXMpk=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.67.1/solidcraft-0.67.1-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-vAf0eq/E9mZ53uK7mgYxi8yWZyLgQfz9QGSjck2Rr+Y=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.66.0/solidcraft-0.66.0-linux-x86_64.tar.gz"
+        "hash": "sha256-JnKWemTF7IkvRYhnYke+dMcuxZEbgV8gZRZiBv3EFzA=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.67.1/solidcraft-0.67.1-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.66.0",
+    "tag": "v0.67.1",
     "title": "SolidCraft",
-    "version": "0.66.0"
+    "version": "0.67.1"
   },
   "soundcraft": {
     "description": "Pro Tools-style audio workstation",
@@ -423,24 +423,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-zUwo2hbisFProsD3NmvaTwYNAL8Nb9f1rOlh+DObfkI=",
-          "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.3/texturecraft-cli-0.7.3-macos-universal.zip"
+          "hash": "sha256-ss+vW6sKYdxWfcIa8WnplyzrKlBHxUCO1sxMvg35ajI=",
+          "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-cli-0.7.4-macos-universal.zip"
         },
-        "hash": "sha256-WH1AKcTbYxESIXSDlJoim000jjcH+qzf7xvK+DzQXbk=",
-        "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.3/texturecraft-0.7.3-macos-universal.dmg"
+        "hash": "sha256-MJ07EGk0QbEyZiLsf2AcwHAz9iifN9U+hZvhkwu/U+o=",
+        "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-99HvqIz5xRhqRsfvuDp9xuPJL9hON5JwX08OSsCfLkc=",
-        "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.3/texturecraft-0.7.3-linux-aarch64.tar.gz"
+        "hash": "sha256-fqjOKBNiE6uYcFCtiHnPDS9MvSohmIq4lCkojWEYXO8=",
+        "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-9g4K/theipqOrF2PiA8eB2LATqNnM8wr1l/yvqweLU4=",
-        "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.3/texturecraft-0.7.3-linux-x86_64.tar.gz"
+        "hash": "sha256-enx7/bWs1DK/mO+AWblYcA5apfpoYKImrCkCEn9GwzI=",
+        "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.7.3",
+    "tag": "v0.7.4",
     "title": "TextureCraft",
-    "version": "0.7.3"
+    "version": "0.7.4"
   },
   "vectorcraft": {
     "description": "Illustrator-style vector illustration",
