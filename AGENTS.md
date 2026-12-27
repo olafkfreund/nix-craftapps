@@ -26,7 +26,7 @@ default.nix               { pkgs }: maps apps.json → packages, + craftapps-all
 flake.nix                 outputs; checks build every app, test each CLI and MCP server, eval the modules
 modules/common.nix        shared options (enable, enableAll, apps.<n>.{enable,package,mcp.args}, mcp.*)
 modules/system.nix        NixOS + nix-darwin: systemPackages, /etc/craftapps/mcp.json, HM sharedModules
-modules/nixos.nix         system.nix + linkFonts (fonts.fontDir + /usr/share/fonts link)
+modules/nixos.nix         system.nix + linkFonts (fonts.fontDir + /usr/share/fonts folder)
 modules/darwin.nix        system.nix; no linkFonts (macOS apps read the system font folders)
 modules/home-manager.nix  home.packages, programs.mcp; no linkFonts (HM cannot write /usr/share)
 modules/skill.nix         installs the skill into every HM agent with a skills option

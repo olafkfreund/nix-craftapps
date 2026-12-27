@@ -491,9 +491,11 @@ NixOS does not. On macOS they use the system font folders
 | Another distribution           | Nothing. `/usr/share/fonts` already exists.                    |
 | macOS                          | Nothing. The apps use the macOS font folders.                  |
 
-With `linkFonts`, the module sets `fonts.fontDir.enable = true` and links
-`/usr/share/fonts` to `/run/current-system/sw/share/X11/fonts`. Every font in
-your `fonts.packages` becomes visible to the apps.
+With `linkFonts`, the module sets `fonts.fontDir.enable = true` and creates the
+folder `/usr/share/fonts` with one link in it, `system`, to
+`/run/current-system/sw/share/X11/fonts`. Every font in your `fonts.packages`
+becomes visible to the apps. The folder itself is not a link, because apps
+built on WebKitGTK 6.0 crash at start when it is.
 
 ## Updating
 
@@ -522,8 +524,11 @@ also boot the previous generation; with nix-darwin, run
 - **`nix run` / `nix shell`:** nothing to remove. The next
   `nix-collect-garbage` frees the space.
 - **Fonts:** turning the NixOS module off stops it managing the
-  `/usr/share/fonts` link, but doesn't delete it. Remove it with
-  `sudo rm /usr/share/fonts`.
+  `/usr/share/fonts` folder, but doesn't delete it. Remove it with
+  `sudo rm /usr/share/fonts/system` and `sudo rmdir /usr/share/fonts`.
+- **Going back to a version from before 2026-12-28:** move your own files out
+  of `/usr/share/fonts` first. That version replaces the folder with a link and
+  deletes what is in it.
 
 ## Troubleshooting
 

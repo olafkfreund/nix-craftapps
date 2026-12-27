@@ -178,8 +178,83 @@
                 && cfg.fonts.fontDir.enable;
             in
             assert lib.assertMsg ok
-              "craftapps NixOS module: enableAll with one exclusion, the font link, or the MCP servers are wrong";
+              "craftapps NixOS module: enableAll with one exclusion, the font folder, or the MCP servers are wrong";
             pkgs.runCommand "craftapps-module-check" { } "touch $out";
+        }
+        // lib.optionalAttrs (system == "x86_64-linux") {
+          fonts-folder = pkgs.testers.runNixOSTest {
+            name = "craftapps-fonts-folder";
+            nodes =
+              let
+                base = {
+                  imports = [ self.nixosModules.default ];
+                  programs.craftapps.enable = true;
+                  fonts.packages = [ pkgs.dejavu_fonts ];
+                  environment.systemPackages = [ pkgs.bubblewrap ];
+                };
+              in
+              {
+                fresh = base;
+                upgrade =
+                  { config, ... }:
+                  {
+                    imports = [ base ];
+                    programs.craftapps.linkFonts = lib.mkDefault false;
+                    fonts.fontDir.enable = true;
+                    # The rule of earlier versions.
+                    systemd.tmpfiles.rules = lib.mkIf (!config.programs.craftapps.linkFonts) [
+                      "L+ /usr/share/fonts - - - - /run/current-system/sw/share/X11/fonts"
+                    ];
+                    specialisation.new.configuration.programs.craftapps.linkFonts = true;
+                  };
+              };
+            testScript = ''
+              target = "/run/current-system/sw/share/X11/fonts"
+              bwrap = "bwrap --ro-bind / / --ro-bind /usr/share/fonts /usr/share/fonts true"
+              switch = "/bin/switch-to-configuration test"
+
+
+              def fonts(m):
+                  found = m.succeed(
+                      "find -L /usr/share/fonts -type f -name '*.ttf' -exec readlink -f {} + | sort"
+                  )
+                  assert "DejaVuSans.ttf" in found, found
+                  return found
+
+
+              def check_folder(m):
+                  m.succeed("test -d /usr/share/fonts && test ! -L /usr/share/fonts")
+                  assert m.succeed("readlink /usr/share/fonts/system").strip() == target
+                  m.succeed(bwrap)
+                  return fonts(m)
+
+
+              start_all()
+
+              with subtest("a switch replaces the old symlink and keeps every font"):
+                  upgrade.wait_for_unit("multi-user.target")
+                  assert upgrade.succeed("readlink /usr/share/fonts").strip() == target
+                  assert "symlink" in upgrade.fail(bwrap + " 2>&1")
+                  before = fonts(upgrade)
+                  upgrade.succeed("/run/current-system/specialisation/new" + switch)
+                  assert check_folder(upgrade) == before
+
+              with subtest("a boot replaces the old symlink"):
+                  fresh.wait_for_unit("multi-user.target")
+                  check_folder(fresh)
+                  fresh.succeed(f"rm -r /usr/share/fonts && ln -s {target} /usr/share/fonts && sync")
+                  fresh.shutdown()
+                  fresh.start()
+                  fresh.wait_for_unit("multi-user.target")
+                  check_folder(fresh)
+
+              with subtest("a file of the user's own is kept"):
+                  fresh.succeed("echo mine > /usr/share/fonts/mine.ttf")
+                  fresh.succeed("/run/current-system" + switch)
+                  assert fresh.succeed("cat /usr/share/fonts/mine.ttf") == "mine\n"
+                  check_folder(fresh)
+            '';
+          };
         }
         // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
           darwin-module =
