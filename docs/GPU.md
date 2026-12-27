@@ -30,7 +30,7 @@ any driver option. It does only three things:
 
 1. installs the app packages you enable;
 2. sets `fonts.fontDir.enable = true` (only with `linkFonts`, the default);
-3. links `/usr/share/fonts` to the system fonts (only with `linkFonts`).
+3. provides the system fonts in `/usr/share/fonts` (only with `linkFonts`).
 
 The nix-darwin module only installs the packages. The Home Manager module
 only adds the packages to `home.packages`.
@@ -163,7 +163,7 @@ compiled and checked in CI, but no GUI has been launched on ARM. See
 ### Using only Home Manager on NixOS
 
 The GPU needs nothing extra, because the system already provides
-`/run/opengl-driver`. You still need the system-level font link, though; see
+`/run/opengl-driver`. You still need the system-level font folder, though; see
 [Fonts](../README.md#fonts) in the README.
 
 ## Other distributions (Ubuntu, Fedora, Arch, …)
