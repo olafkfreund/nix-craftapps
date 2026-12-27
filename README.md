@@ -524,8 +524,10 @@ also boot the previous generation; with nix-darwin, run
 - **`nix run` / `nix shell`:** nothing to remove. The next
   `nix-collect-garbage` frees the space.
 - **Fonts:** turning the NixOS module off stops it managing the
-  `/usr/share/fonts` folder, but doesn't delete it. Remove it with
-  `sudo rm /usr/share/fonts/system` and `sudo rmdir /usr/share/fonts`.
+  `/usr/share/fonts` folder, but doesn't delete it. If
+  `readlink /usr/share/fonts/system` prints
+  `/run/current-system/sw/share/X11/fonts`, the link is ours: remove it with
+  `sudo rm /usr/share/fonts/system`, then `sudo rmdir /usr/share/fonts`.
 - **Going back to a version from before 2026-12-28:** move your own files out
   of `/usr/share/fonts` first. That version replaces the folder with a link and
   deletes what is in it.

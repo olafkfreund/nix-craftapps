@@ -216,7 +216,7 @@
 
               def fonts(m):
                   found = m.succeed(
-                      "find -L /usr/share/fonts -type f -name '*.ttf' -exec readlink -f {} + | sort"
+                      "find -L /usr/share/fonts -type f -exec readlink -f {} + | sort"
                   )
                   assert "DejaVuSans.ttf" in found, found
                   return found
