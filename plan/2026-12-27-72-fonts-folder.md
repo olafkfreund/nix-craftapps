@@ -3,7 +3,7 @@ status: draft
 issue: 72
 tiers:
   1: "standard: a changed system rule plus a one-time removal, with a VM check that fails before it"
-  2: "light: documentation in two files"
+  2: "light: documentation in three files"
 reviewers:
   - "codex (plan): agent-team plan review; step 1 is standard"
   - "codex (diff): agent-team diff review"
@@ -12,6 +12,7 @@ files:
   - modules/nixos.nix
   - flake.nix
   - README.md
+  - docs/GPU.md
   - AGENTS.md
 dependencies: []
 ---
@@ -47,31 +48,45 @@ Rejected:
 - Turning `linkFonts` off: the Craft apps' text tools then find no fonts there.
 - Turning WebKit's sandbox off: it protects against hostile web content.
 
-Risk: low. A `/usr/share/fonts` that someone made themselves is not touched.
+The link inside uses a plain `L` rule, not `L+`: `L+` deletes whatever is in its place, `L` leaves it.
+A `/usr/share/fonts` folder that someone made themselves is kept, with our link added to it.
+
+Limits:
+
+- With `system.nixos-init.enable`, activation scripts do not run at boot. The change then happens at
+  the next switch. That option is off by default.
+- Going back to an older version is less gentle: its `L+` rule replaces the whole folder with the
+  symlink and deletes what is in it. See Rollback.
 
 ## Done when
 
 | Outcome | Proven by | When |
-| --- | --- | --- |
+|---|---|---|
 | O1 bubblewrap can mount the path | the new VM check | pre-merge |
-| O2 fonts are still found | the VM check finds a font file under the folder | pre-merge |
-| O3 the old symlink is replaced | the VM check starts from the old symlink and activates again | pre-merge |
+| O2 fonts are still found | the VM check compares all font files seen through the old and the new layout; EffectCraft's font list is compared under both | pre-merge |
+| O3 the old symlink is replaced | the VM check boots with the old rule and switches to the new one | pre-merge |
 
 ## Steps
 
-1. `modules/nixos.nix:23-29`: replace the `L+ /usr/share/fonts` rule with
-   `d /usr/share/fonts 0755 root root -` and `L+ /usr/share/fonts/system`; add the activation script.
-   `flake.nix`, beside the `module` check: a NixOS VM check for x86_64-linux only. It puts the old
-   symlink back, runs the activation and the tmpfiles service, then runs
-   `bwrap --ro-bind / / --ro-bind /usr/share/fonts /usr/share/fonts true` and looks for a font file.
-   → verify by building that check; it must fail with the old rule
+1. `modules/nixos.nix:18-29`: replace the `L+ /usr/share/fonts` rule with
+   `d /usr/share/fonts 0755 root root -` and `L /usr/share/fonts/system`; add the activation script;
+   correct the option's description. `flake.nix`, beside the `module` check: correct its message, and
+   add a NixOS VM check for x86_64-linux that
+   - boots a system with the old rule and shows that
+     `bwrap --ro-bind / / --ro-bind /usr/share/fonts /usr/share/fonts true` fails,
+   - switches to the new rule with `switch-to-configuration test`, and expects a real folder, the exact
+     link target, a working `bwrap`, and the same non-empty set of font files,
+   - boots the new system with the old symlink on disk, and expects the same,
+   - puts a file in a `/usr/share/fonts` folder of its own, switches again, and expects it kept.
+
+   → verify by building that check; it must fail with the old rule in place of the new one
    Deps: none
    Traps: the `module` check matches any rule containing `/usr/share/fonts`, so it alone proves
    nothing; if GitHub's runner has no KVM, the check stays out of `nix flake check` and runs locally
    Skills: none
-2. `README.md`, "Fonts" and "Troubleshooting": describe the folder and how to remove it after turning
-   the option off. `AGENTS.md`: the `modules/nixos.nix` line → verify by
-   `grep -n '/usr/share/fonts' README.md AGENTS.md`
+2. `README.md` (Fonts, Uninstalling, Troubleshooting) and `docs/GPU.md:33,166`: describe the folder,
+   and remove it with `sudo rm /usr/share/fonts/system` and `sudo rmdir /usr/share/fonts`.
+   `AGENTS.md`: the `modules/nixos.nix` line → verify by `git grep -n '/usr/share/fonts'`, every hit read
    Deps: 1
    Traps: none
    Skills: none
@@ -88,7 +103,8 @@ Not covered: a Craft app window on a real desktop.
 
 ## Rollback
 
-Revert the commit. The old `L+` rule may not replace the non-empty folder; if so, delete it by hand.
+Look in `/usr/share/fonts` first: `ls -A` must show only `system`. If it shows anything else, move that
+away, because the old rule deletes it. Then revert the commit and switch; the symlink comes back.
 
 ## Deviations
 
@@ -97,3 +113,9 @@ None yet.
 ## Evidence
 
 ## Review triage
+
+- codex-plan r1: 4 findings
+- codex-plan r1 F1 [blocker] going back can delete local fonts; `L+` on the child has the same risk => fixed (plan/2026-12-27-72-fonts-folder.md)
+- codex-plan r1 F2 [blocker] the VM check supplied the order it should prove; nixos-init is an exception => fixed (plan/2026-12-27-72-fonts-folder.md)
+- codex-plan r1 F3 [blocker] one font file does not prove that every font is found => fixed (plan/2026-12-27-72-fonts-folder.md)
+- codex-plan r1 F4 the uninstall section and docs/GPU.md were missing => fixed (plan/2026-12-27-72-fonts-folder.md)
