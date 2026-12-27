@@ -211,7 +211,7 @@
             testScript = ''
               target = "/run/current-system/sw/share/X11/fonts"
               bwrap = "bwrap --ro-bind / / --ro-bind /usr/share/fonts /usr/share/fonts true"
-              switch = "/bin/switch-to-configuration test"
+              switch = "/run/booted-system/specialisation/new/bin/switch-to-configuration test"
 
 
               def fonts(m):
@@ -236,7 +236,7 @@
                   assert upgrade.succeed("readlink /usr/share/fonts").strip() == target
                   assert "symlink" in upgrade.fail(bwrap + " 2>&1")
                   before = fonts(upgrade)
-                  upgrade.succeed("/run/current-system/specialisation/new" + switch)
+                  upgrade.succeed(switch)
                   assert check_folder(upgrade) == before
 
               with subtest("a boot replaces the old symlink"):
@@ -249,10 +249,10 @@
                   check_folder(fresh)
 
               with subtest("a file of the user's own is kept"):
-                  fresh.succeed("echo mine > /usr/share/fonts/mine.ttf")
-                  fresh.succeed("/run/current-system" + switch)
-                  assert fresh.succeed("cat /usr/share/fonts/mine.ttf") == "mine\n"
-                  check_folder(fresh)
+                  upgrade.succeed("echo mine > /usr/share/fonts/mine.ttf")
+                  upgrade.succeed(switch)
+                  assert upgrade.succeed("cat /usr/share/fonts/mine.ttf") == "mine\n"
+                  check_folder(upgrade)
             '';
           };
         }
