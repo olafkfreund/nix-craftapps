@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 issue: 72
 tiers:
   1: "standard: a changed system rule plus a one-time removal, with a VM check that fails before it"
