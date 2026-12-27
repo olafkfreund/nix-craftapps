@@ -108,9 +108,20 @@ away, because the old rule deletes it. Then revert the commit and switch; the sy
 
 ## Deviations
 
-None yet.
+- The user's-own-file test runs on the upgraded machine, not a fresh one: only that machine has a switch command.
+- The uninstall text says to check the link's target before removing it (diff review F1).
 
 ## Evidence
+
+Both CI runs are on GitHub, on 2026-12-27; the red one is a temporary branch with only `modules/nixos.nix` put back.
+
+- 1: `nix flake check -L` → run 52181983844 at 1c7d5e0: `fonts-folder` passed, 3 of 3 subtests, all three systems green
+- 1 red: `nix flake check -L` → run 52181986506, old rule: `test ! -L /usr/share/fonts` failed after the switch
+- 2: `git grep -n '/usr/share/fonts'` → every hit read; README, docs/GPU.md and AGENTS.md describe the folder
+- O1: `nix flake check -L` → `bwrap` mounts the folder in all three subtests, and refuses the old symlink
+- O2: `nix flake check -L` → the same files before and after the switch
+- O2: `effectcraft-cli mcp`, `list_fonts` → 423 font files opened and the same list with the symlink and with the folder
+- O3: `nix flake check -L` → replaced by a switch and by a boot
 
 ## Review triage
 
@@ -119,3 +130,6 @@ None yet.
 - codex-plan r1 F2 [blocker] the VM check supplied the order it should prove; nixos-init is an exception => fixed (plan/2026-12-27-72-fonts-folder.md)
 - codex-plan r1 F3 [blocker] one font file does not prove that every font is found => fixed (plan/2026-12-27-72-fonts-folder.md)
 - codex-plan r1 F4 the uninstall section and docs/GPU.md were missing => fixed (plan/2026-12-27-72-fonts-folder.md)
+- codex-diff r1: 2 findings
+- codex-diff r1 F1 the uninstall text could remove a link that is not ours => fixed (1c7d5e0)
+- codex-diff r1 F2 the test compared only .ttf files => fixed (1c7d5e0)
