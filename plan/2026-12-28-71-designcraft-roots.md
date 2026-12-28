@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 issue: 71
 tiers:
   1: "light: one line in a table of defaults, checked by the existing `mcp` check"
