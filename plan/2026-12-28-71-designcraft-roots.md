@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 issue: 71
 tiers:
   1: "standard: changed defaults for nine apps, with a check that fails without them"
