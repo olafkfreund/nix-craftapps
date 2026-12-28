@@ -82,7 +82,11 @@ None yet.
 
 ## Evidence
 
-None yet.
+- 1: `nix build .#checks.x86_64-linux.mcp` → exit 0 with the current versions (DesignCraft 0.22.0)
+- 1: `nix build .#checks.x86_64-linux.mcp`, today's new versions in `apps.json` → exit 0 (DesignCraft 0.23.0)
+- 1 red: the same with the new versions and without the line → `designcraft: no initialize result`
+- 2: `nix fmt -- --ci` → 0 changed
+- O1: both runs of step 1
 
 ## Review triage
 

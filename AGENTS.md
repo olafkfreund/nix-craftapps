@@ -150,8 +150,9 @@ When a 20th app appears:
   `modules/common.nix`. pdfcraft and lightcraft default to `--compact`
   there (163 and 388 tools otherwise). photocraft, figcraft, anicraft,
   texturecraft (0.7+) and wordcraft (0.20+) deny all file access without
-  roots, so they get `--automation-read-root / --automation-write-root /`
-  there. Drop them when you switch an app to `--connect` or `--attach`,
+  roots, and designcraft (0.23+) does not start without them, so they get
+  `--automation-read-root / --automation-write-root /` there. Drop them
+  when you switch an app to `--connect` or `--attach`,
   except anicraft, which requires them even with `--bridge`; texturecraft
   and wordcraft would send calls to their open window, so they also get
   `--headless` there (drop it, keep the roots, to drive the window); cadcraft, filmcraft, gridcraft and lightcraft reject them.

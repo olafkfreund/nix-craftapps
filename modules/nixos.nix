@@ -23,7 +23,7 @@ in
 
   config = lib.mkIf (cfg.enable && cfg.linkFonts) {
     fonts.fontDir.enable = true;
-    # A real folder: bubblewrap, so every WebKitGTK 6.0 app, fails on a symlink here (#72).
+    # A real folder: bubblewrap, which WebKitGTK 6.0 apps use, can fail on a symlink here (#72).
     # L, not L+: L+ deletes what is in its place.
     systemd.tmpfiles.rules = [
       "d /usr/share 0755 root root -"

@@ -370,7 +370,7 @@ All options live under `programs.craftapps`.
 | `apps.<name>.package`  | package         | this flake's | Use a different build, for example one wrapped with nixGL.                       |
 | `linkFonts`            | bool            | `true`       | **NixOS only.** Provide `/usr/share/fonts` (see [Fonts](#fonts)).                |
 | `mcp.enable`           | bool            | `false`      | Define an MCP server for every enabled app (see [MCP servers](#mcp-servers)).    |
-| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft, TextureCraft and WordCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft, FigCraft, AniCraft, TextureCraft and WordCraft: file roots `/`; SolidCraft: `--allow-any-path`; MailCraft: none (it gates agents itself). |
+| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft, TextureCraft and WordCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft, FigCraft, AniCraft, DesignCraft, TextureCraft and WordCraft: file roots `/`; SolidCraft: `--allow-any-path`; MailCraft: none (it gates agents itself). |
 | `mcp.servers`          | attrs           | read-only    | The resulting servers: one `{ command, args }` per enabled app.                  |
 | `skill.enable`         | bool            | `false`      | Install the agent skill (see [Agent skill](#agent-skill)).                       |
 
@@ -495,7 +495,7 @@ With `linkFonts`, the module sets `fonts.fontDir.enable = true` and creates the
 folder `/usr/share/fonts` with one link in it, `system`, to
 `/run/current-system/sw/share/X11/fonts`. Every font in your `fonts.packages`
 becomes visible to the apps. The folder itself is not a link, because apps
-built on WebKitGTK 6.0 crash at start when it is.
+built on WebKitGTK 6.0 can fail to start when it is.
 
 ## Updating
 
