@@ -19,9 +19,9 @@ dependencies: []
 
 ## Why
 
-The daily app update has failed since 2026-12-20, the day DesignCraft 0.23.0 came out. That version's MCP server refuses to start
-without `--automation-read-root` and `--automation-write-root`, so our `mcp` check fails and none of the
-new app versions arrive. Seven apps are waiting.
+The daily app update has failed since 2026-12-20, the day DesignCraft 0.23.0 came out. That version's MCP
+server refuses to start without `--automation-read-root` and `--automation-write-root`, so our `mcp` check
+fails and none of the new app versions arrive. Seven apps are waiting.
 
 ## Proposed outcome
 
