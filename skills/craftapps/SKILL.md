@@ -65,7 +65,8 @@ isn't installed and fall back.
 ## Headless first
 
 Use the app's configured MCP server or the CLI. Both run an in-process engine
-with no window, so they work over SSH and in CI. If you start a server yourself,
+with no window, so they work over SSH and in CI. MailCraft is the exception: its
+server uses the open window and may wait there for the user's Allow. If you start a server yourself,
 add `--headless` where `<app>-cli mcp --help` or `<app>-cli --help` offers it:
 without it, most apps work in the user's open window while agents are allowed there.
 

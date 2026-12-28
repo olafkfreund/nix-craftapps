@@ -157,3 +157,6 @@ Revert the pull request.
 - codex-plan r1 F2 [blocker] the guard reads only `mcp --help` and misses both => fixed (Design)
 - codex-plan r1 F3 [blocker] MailCraft uses its window and has no `--headless` => fixed (O1 names the exception)
 - codex-plan r1 F4 README, llms.txt and the skill have more passages to correct => fixed (step 2)
+- codex-diff r1: 2 findings
+- codex-diff r1 F1 the guard takes an error message for help => fixed (`--help` must succeed; a timeout fails)
+- codex-diff r1 F2 the skill calls every server windowless, but MailCraft is not => fixed (skill)
