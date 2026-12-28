@@ -12,29 +12,34 @@ let
   available = craftapps pkgs;
   names = builtins.attrNames (lib.importJSON ../apps.json);
   enabled = builtins.filter (name: cfg.apps.${name}.enable) names;
-  # photocraft, figcraft, anicraft, texturecraft and wordcraft deny all file access without roots, and designcraft (0.23+) does not start; / matches the other servers, which are unrestricted.
+  # photocraft, figcraft, anicraft, effectcraft, texturecraft and wordcraft deny all file access without roots, and designcraft (0.23+) does not start; / matches the other servers, which are unrestricted.
   roots = [
     "--automation-read-root"
     "/"
     "--automation-write-root"
     "/"
   ];
-  # vectorcraft's default mode drives a running app on 127.0.0.1:7979; --headless runs standalone.
+  # Most apps send calls to their open window while agents are allowed in it; --headless keeps the server standalone.
   mcpArgs = {
-    vectorcraft = [ "--headless" ];
+    anicraft = roots;
+    cadcraft = [ "--headless" ];
+    deckcraft = [ "--headless" ];
+    designcraft = roots ++ [ "--headless" ];
+    effectcraft = roots ++ [ "--headless" ];
+    figcraft = roots ++ [ "--headless" ];
+    lightcraft = [ "--headless" ];
+    materialcraft = [ "--headless" ];
     # pdfcraft lists 163 tools (~154 KB); --compact lists 17 plus tool_search/tool_call.
     pdfcraft = [ "--compact" ];
-    # lightcraft lists 388 tools (~205 KB); --compact lists 17 helpers, the rest via run_command.
-    lightcraft = [ "--compact" ];
-    photocraft = roots;
-    figcraft = roots;
-    anicraft = roots;
-    designcraft = roots;
-    # texturecraft and wordcraft send calls to the open window while agents are allowed in it; --headless keeps them standalone.
-    texturecraft = roots ++ [ "--headless" ];
-    wordcraft = roots ++ [ "--headless" ];
+    photocraft = roots ++ [ "--headless" ];
     # solidcraft limits files to its own folders by default and has no --automation-*-root flags.
-    solidcraft = [ "--allow-any-path" ];
+    solidcraft = [
+      "--allow-any-path"
+      "--headless"
+    ];
+    texturecraft = roots ++ [ "--headless" ];
+    vectorcraft = [ "--headless" ];
+    wordcraft = roots ++ [ "--headless" ];
   };
 in
 {

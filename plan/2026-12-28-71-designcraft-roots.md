@@ -134,11 +134,18 @@ Revert the pull request.
 
 ## Deviations
 
-None yet.
+- Step 2: the skill named LightCraft's tool `run_command`. It is `command_run`, so that is corrected too.
+- Step 2: the skill's table names dropping `--headless` instead of the old connect options, because five apps now
+  call those deprecated.
 
 ## Evidence
 
-None yet.
+- 1: `nix flake check -L` → exit 0
+- 1: `nix build .#checks.x86_64-linux.mcp` with all seven new versions, in a scratch copy → exit 0
+- 1 red: the same check with `--headless` removed from one app at a time → fails for each of the 12 apps
+- 2: `nix fmt -- --ci` → 0 changed; the `skill` check passes
+- O1: `nix build .#checks.x86_64-linux.mcp` → every server answers, `--headless` is set where offered
+- O2: see `1 red`
 
 ## Review triage
 

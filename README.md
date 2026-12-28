@@ -370,7 +370,7 @@ All options live under `programs.craftapps`.
 | `apps.<name>.package`  | package         | this flake's | Use a different build, for example one wrapped with nixGL.                       |
 | `linkFonts`            | bool            | `true`       | **NixOS only.** Provide `/usr/share/fonts` (see [Fonts](#fonts)).                |
 | `mcp.enable`           | bool            | `false`      | Define an MCP server for every enabled app (see [MCP servers](#mcp-servers)).    |
-| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. VectorCraft, TextureCraft and WordCraft: `--headless`; PdfCraft and LightCraft: `--compact`; PhotoCraft, FigCraft, AniCraft, DesignCraft, TextureCraft and WordCraft: file roots `/`; SolidCraft: `--allow-any-path`; MailCraft: none (it gates agents itself). |
+| `apps.<name>.mcp.args` | list of strings | `[ "mcp" ]`  | Arguments for `<name>-cli` as an MCP server. Every app that offers it: `--headless`; PdfCraft: `--compact`; AniCraft, DesignCraft, EffectCraft, FigCraft, PhotoCraft, TextureCraft and WordCraft: file roots `/`; SolidCraft: `--allow-any-path`; MailCraft: none (it gates agents itself). |
 | `mcp.servers`          | attrs           | read-only    | The resulting servers: one `{ command, args }` per enabled app.                  |
 | `skill.enable`         | bool            | `false`      | Install the agent skill (see [Agent skill](#agent-skill)).                       |
 
@@ -429,18 +429,24 @@ The module does not write `/etc/claude-code/managed-mcp.json`. Claude Code
 treats that file as exclusive control of MCP and ignores users' own servers,
 and its managed policy accepts only `https` servers.
 
-PdfCraft and LightCraft list hundreds of tools, so the module starts both
-with `--compact`. PdfCraft then lists a core set plus `tool_search` and
-`tool_call`; LightCraft lists its helper tools and runs every other command
-through `run_command`. For the full list, set
-`programs.craftapps.apps.<app>.mcp.args = [ "mcp" ];`.
-
-VectorCraft's default mode sends tool calls to a running app on
-`127.0.0.1:7979`, so the module starts it with `--headless`. To make any app
-drive a running GUI instead, or to add file-root flags, set the arguments:
+PdfCraft and LightCraft have hundreds of tools. The module starts PdfCraft with
+`--compact`: it then lists a core set plus `tool_search` and `tool_call`.
+LightCraft lists only its helper tools by default and runs every other command
+through `command_run`. For the full lists, set:
 
 ```nix
-programs.craftapps.apps.photocraft.mcp.args = [ "mcp" "--bridge" "127.0.0.1:<port>" ];
+programs.craftapps.apps.pdfcraft.mcp.args = [ "mcp" ];
+programs.craftapps.apps.lightcraft.mcp.args = [ "mcp" "--headless" "--command-tools" ];
+```
+
+Most apps' servers work in the app's open window while agents are allowed in
+that app. An agent could then change the file you have open, so the module starts
+them with `--headless`. To let an agent work in the open window, leave
+`--headless` out and keep the other arguments:
+
+```nix
+programs.craftapps.apps.photocraft.mcp.args =
+  [ "mcp" "--automation-read-root" "/" "--automation-write-root" "/" ];
 ```
 
 MailCraft's server reads your mail, calendar, tasks and people, so it does
