@@ -64,8 +64,11 @@ isn't installed and fall back.
 
 ## Headless first
 
-Use the MCP server for the app (`<app>-cli mcp`, stdio) or the CLI. Both run
-an in-process engine with no window, so they work over SSH and in CI.
+Use the app's configured MCP server or the CLI. Both run an in-process engine
+with no window, so they work over SSH and in CI. MailCraft is the exception: its
+server uses the open window and may wait there for the user's Allow. If you start a server yourself,
+add `--headless` where `<app>-cli mcp --help` or `<app>-cli --help` offers it:
+without it, most apps work in the user's open window while agents are allowed there.
 
 - Discover before you act: list the commands (`list_commands`,
   `command_list`, or `<app>-cli commands`) and read the parameter docs.
@@ -79,28 +82,19 @@ an in-process engine with no window, so they work over SSH and in CI.
 ## Bridge mode: drive the open app
 
 When the user has an app open and wants you to work on that live document,
-start the GUI with `--control PORT` (the user does this) and point the MCP
-server at it. The flag for the server differs by app:
+most servers find it themselves: the user allows agents in the app's settings,
+and the server runs without `--headless`. Keep its other arguments. The rest need
+the GUI started with `--control PORT` (the user does this) and a flag:
 
-| App | Server flag |
+| App | How the server reaches the open window |
 | --- | --- |
-| anicraft | `--bridge PORT` (keeps both `--automation-*-root` flags, required) |
-| cadcraft | `--connect HOST:PORT` (also `--lazy`, `--launch`) |
-| deckcraft | `--connect PORT` |
-| designcraft | `--connect PORT` |
-| effectcraft | `--bridge PORT` |
-| figcraft | `--attach PORT` (an attached app enforces its own roots) |
-| filmcraft | `--bridge 127.0.0.1:PORT` |
-| gridcraft | `--connect PORT` |
-| lightcraft | `--connect [ADDR]` (default 127.0.0.1:7980) |
+| cadcraft, deckcraft, effectcraft, lightcraft, materialcraft, photocraft, solidcraft, vectorcraft | drop `--headless` |
+| designcraft, figcraft, wordcraft | drop `--headless`, keep the roots |
+| texturecraft | drop `--headless`, keep the roots: they replace the window's agent folders |
 | mailcraft | no flag: finds the open MailCraft by its data folder (`--data DIR` before `mcp`) |
-| materialcraft | no bridge flag in `mcp` |
-| photocraft | `--bridge 127.0.0.1:PORT` (and `--control-token`) |
-| solidcraft | `--connect 127.0.0.1:PORT` (and `--token`) |
-| soundcraft | `--connect PORT` |
-| texturecraft | drop `--headless` (keep the roots): it then finds the open window itself while agents are allowed in it, and the roots replace its agent folders |
-| vectorcraft | `--connect ADDR`, default 127.0.0.1:7979 |
-| wordcraft | drop `--headless` (keep the roots): it then finds the open window itself while AI agents are on |
+| anicraft | `--bridge PORT` (keeps both `--automation-*-root` flags, required) |
+| filmcraft | `--bridge 127.0.0.1:PORT` |
+| gridcraft, soundcraft | `--connect PORT` |
 | craft-anything | no bridge flag; `--inbox DIR` passes questions and approvals to the open app |
 | pdfcraft | no bridge in `mcp`; see below |
 
@@ -135,24 +129,25 @@ window, the roots replace that window's agent folders.
 pdfcraft also takes `--root DIR`. Paths you pass to tools are then relative
 to, or must sit inside, these roots. If a read or save is refused, check
 the roots before anything else.
-The packaged PhotoCraft, FigCraft, AniCraft, TextureCraft and WordCraft servers are rooted at `/`, so
-give them absolute paths; a relative path resolves against `/`.
+The packaged AniCraft, DesignCraft, EffectCraft, FigCraft, PhotoCraft, TextureCraft and WordCraft
+servers are rooted at `/`, so give them absolute paths; a relative path resolves
+against `/`.
 SolidCraft has no `--automation-*-root` flags: `--allow-path DIR` (repeatable)
 narrows it and `--allow-any-path` lifts its limit; the package passes
 `--allow-any-path`.
 
 ## Compact tool lists
 
-pdfcraft and lightcraft have very large tool lists. The packaged MCP setup
-starts both with `--compact`.
+pdfcraft and lightcraft have very large tool lists, so their servers list only
+a part of them.
 
 - pdfcraft lists a core set plus `tool_search` and `tool_call`. Find the
   rest with `tool_search`, then run it with `tool_call`.
 - lightcraft lists a small set of helper tools. For any other command, find
-  its id with `command_list` (or `list_commands`) and run it with
-  `run_command` (`command`, `params`). It has no `tool_search`.
+  its id with `command_list` and run it with `command_run` (`id`, `params`).
+  It has no `tool_search`.
 
-For the full list, run the server without `--compact`.
+For the full list, run pdfcraft without `--compact` and lightcraft with `--command-tools`.
 
 ## Troubleshooting
 

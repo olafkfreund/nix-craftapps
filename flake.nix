@@ -155,7 +155,7 @@
             &&
               s.lightcraft.args == [
                 "mcp"
-                "--compact"
+                "--headless"
               ]
             &&
               s.photocraft.args == [
@@ -164,6 +164,7 @@
                 "/"
                 "--automation-write-root"
                 "/"
+                "--headless"
               ]
             && builtins.all (v: lib.hasSuffix "-cli" v.command) (builtins.attrValues s);
         in
@@ -370,6 +371,11 @@
               ''
                 resp=$(echo '${initialize}' | HOME=$TMPDIR timeout 30 ${app}/bin/${name}-cli ${args} || true)
                 [[ $resp == *'"result"'* && $resp == *'"id":1'* ]] || { echo "${name}: no initialize result: $resp"; exit 1; }
+                # An app that offers --headless can also work in its open window. Some show it only in the main help.
+                top=$(HOME=$TMPDIR timeout 30 ${app}/bin/${name}-cli --help </dev/null 2>&1) && [[ $top == *mcp* ]] || { echo "${name}: no usable help"; exit 1; }
+                sub=$(HOME=$TMPDIR timeout 30 ${app}/bin/${name}-cli mcp --help </dev/null 2>&1) || [[ $? != 124 ]] || { echo "${name}: mcp --help timed out"; exit 1; }
+                help="$top $sub"
+                [[ $help != *--headless* || " ${args} " == *" --headless "* ]] || { echo "${name}: could use the open window, pass --headless"; exit 1; }
               ''
 
             ) names}

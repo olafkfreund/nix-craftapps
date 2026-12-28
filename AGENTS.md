@@ -146,15 +146,19 @@ When a 20th app appears:
   section.
 - **MCP.** The servers are stdio (`<app>-cli mcp`), so there is no service.
   Never write `/etc/claude-code/managed-mcp.json`; it takes exclusive
-  control of MCP. Defaults that are not headless go in `mcpArgs` in
-  `modules/common.nix`. pdfcraft and lightcraft default to `--compact`
-  there (163 and 388 tools otherwise). photocraft, figcraft, anicraft,
-  texturecraft (0.7+) and wordcraft (0.20+) deny all file access without
-  roots, so they get `--automation-read-root / --automation-write-root /`
-  there. Drop them when you switch an app to `--connect` or `--attach`,
-  except anicraft, which requires them even with `--bridge`; texturecraft
-  and wordcraft would send calls to their open window, so they also get
-  `--headless` there (drop it, keep the roots, to drive the window); cadcraft, filmcraft, gridcraft and lightcraft reject them.
+  control of MCP. The defaults go in `mcpArgs` in
+  `modules/common.nix`. Most apps send calls to their open window while
+  agents are allowed in it, so every app that offers `--headless` gets it
+  there; the `mcp` check fails without it. To drive the open window, drop
+  it and keep the other arguments. mailcraft has no `--headless`.
+  pdfcraft defaults to `--compact` (163 tools otherwise). photocraft,
+  figcraft, anicraft, effectcraft (0.27+), texturecraft (0.7+) and
+  wordcraft (0.20+) deny all file access without roots, and designcraft
+  (0.23+) does not start without them, so they get
+  `--automation-read-root / --automation-write-root /` there. Drop them
+  when you switch an app to `--connect` or `--attach`, except anicraft,
+  which requires them even with `--bridge`. materialcraft has no file
+  access without roots either and gets none.
   solidcraft has no `--automation-*-root` flags; it defaults to
   `--allow-any-path` there and bridges with `--connect 127.0.0.1:PORT
   [--token T]`. mailcraft needs no args: it gates agents in its own
