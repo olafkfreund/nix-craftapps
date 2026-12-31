@@ -6,24 +6,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-mMrQAp6kVUSMc3vO+gq6wlfdhyj7JRR9NJoq9S5ohgc=",
-          "url": "https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-cli-0.3.0-macos-universal.zip"
+          "hash": "sha256-sfoMLw02kG8bcNsZ/Y/khZh8n91M/bsoSM7Jpc/qqPk=",
+          "url": "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-cli-0.4.0-macos-universal.zip"
         },
-        "hash": "sha256-T0n5oqGdfvhwxtGPMEP+6QgBMiIH4ZkJTeuR10glgk4=",
-        "url": "https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-macos-universal.dmg"
+        "hash": "sha256-9FodztmixUukm3s5XRp6cxotopJoiCayoPrzVdF76g0=",
+        "url": "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-MkS9iyb/2WYCVZUkqfOgaHd6D0Ic6HDVxX3VeKbTDoI=",
-        "url": "https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-aarch64.tar.gz"
+        "hash": "sha256-DePICxBUZkgE3CaPwt8rxM8W7DZx62BmicWGWq0sz20=",
+        "url": "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0=",
-        "url": "https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-x86_64.tar.gz"
+        "hash": "sha256-alLc6mxCToM1jl0RbR96ir+qjgoQNV3TbkePl/xITyk=",
+        "url": "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.3.0",
+    "tag": "v0.4.0",
     "title": "AniCraft",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "cadcraft": {
     "description": "AutoCAD-style CAD and drafting",
@@ -371,24 +371,24 @@
     "sources": {
       "aarch64-darwin": {
         "cli": {
-          "hash": "sha256-h+P4gHNhM7zgxZUYA2VeaHgJyfWxnnkswZFPgmeqqYU=",
-          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.77.0/solidcraft-cli-0.77.0-macos-aarch64.zip"
+          "hash": "sha256-6nMcYhQ1quMs20uCjjdUiONyCpQCSeJ5x8JRJVue9uM=",
+          "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.78.0/solidcraft-cli-0.78.0-macos-aarch64.zip"
         },
-        "hash": "sha256-pnNft6H77XEcYOyE37ButGV9VGvUGodzUrJdoG5i4/Y=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.77.0/solidcraft-0.77.0-macos-universal.dmg"
+        "hash": "sha256-ClQotGqOz9fdq6awPzcNHKxek+7XCwa0fM48C5SMZJ0=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.78.0/solidcraft-0.78.0-macos-universal.dmg"
       },
       "aarch64-linux": {
-        "hash": "sha256-sD9Xa22EDb8lsfT0lwd5dREM9LSne6eEBfXrX+brb6k=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.77.0/solidcraft-0.77.0-linux-aarch64.tar.gz"
+        "hash": "sha256-hD1DYC+zf1fJvtLJnDAfusAI+IwDeoD8Etlvn+vsXD8=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.78.0/solidcraft-0.78.0-linux-aarch64.tar.gz"
       },
       "x86_64-linux": {
-        "hash": "sha256-7JaA6zqinywE19kOi4gpAbohp3sCYQGr8oA7+dlHfDA=",
-        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.77.0/solidcraft-0.77.0-linux-x86_64.tar.gz"
+        "hash": "sha256-De0fFk6dOonce819oNwJvX2UEJQNdaV+H3PzVdjTR3w=",
+        "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.78.0/solidcraft-0.78.0-linux-x86_64.tar.gz"
       }
     },
-    "tag": "v0.77.0",
+    "tag": "v0.78.0",
     "title": "SolidCraft",
-    "version": "0.77.0"
+    "version": "0.78.0"
   },
   "soundcraft": {
     "description": "Pro Tools-style audio workstation",
