@@ -21,7 +21,7 @@ let
   ];
   # Most apps send calls to their open window while agents are allowed in it; --headless keeps the server standalone.
   mcpArgs = {
-    anicraft = roots;
+    anicraft = roots ++ [ "--headless" ];
     cadcraft = [ "--headless" ];
     deckcraft = [ "--headless" ];
     designcraft = roots ++ [ "--headless" ];
